@@ -816,13 +816,22 @@
           burst.style.top = `${y}px`;
           burst.style.setProperty("--ball-color", pieceAppearance(piece).color);
           effectsElement.append(burst);
+          const removeBall = () => {
+            if (ball && ball.isConnected) ball.remove();
+          };
           const burstAnimation = burst.animate([
             { opacity: 0, transform: "translate(-50%, -50%) scale(.12) rotate(0deg)" },
             { opacity: 1, transform: "translate(-50%, -50%) scale(1) rotate(75deg)", offset: .32 },
             { opacity: 0, transform: "translate(-50%, -50%) scale(1.55) rotate(170deg)" }
           ], { duration: burstDuration, delay: explosionDelay, easing: "ease-out" });
-          burstAnimation.onfinish = () => burst.remove();
-          burstAnimation.oncancel = () => burst.remove();
+          burstAnimation.onfinish = () => {
+            burst.remove();
+            removeBall();
+          };
+          burstAnimation.oncancel = () => {
+            burst.remove();
+            removeBall();
+          };
           animations.push(burstAnimation.finished);
 
           const particleSize = Math.max(4, rect.width * 0.16);
@@ -852,11 +861,7 @@
         await Promise.all(animations);
         indices.forEach((index) => {
           const ball = cells[index].querySelector(".ball.exploding");
-          if (ball) {
-            ball.classList.remove("exploding");
-            ball.style.removeProperty("animation-delay");
-            ball.style.removeProperty("animation-duration");
-          }
+          if (ball) ball.remove();
         });
       }
 
@@ -1199,12 +1204,14 @@
             ...result.levelClearCells,
             ...preview.map((ball) => ball.index)
           ])];
+          render();
           await animateExplosion(victoryCells, { victory: true });
           victoryCells.forEach((index) => { board[index] = null; });
           preview = [];
           phaseComplete = true;
           gameOver = false;
           gameOverElement.hidden = true;
+          render();
           phaseCompleteMessageElement.textContent = `Você finalizou a fase ${level}.`;
           phaseCompleteElement.hidden = false;
           stopPokiGameplay();
