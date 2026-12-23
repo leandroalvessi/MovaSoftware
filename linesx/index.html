@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="LinesX: estratégia de linhas em uma grade galáctica.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LinesX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>LinesX</title>
+  <style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;color:#fff1a0;font-synthesis:none;background:#071d19;font-family:Georgia,Times New Roman,serif}*{box-sizing:border-box}body{touch-action:none;background:radial-gradient(at 50% 20%,#245c3b 0,#0000 60%),linear-gradient(#071b19,#10271a 55%,#061817);min-height:100vh;margin:0}button{font:inherit}.game{width:min(100%,430px);min-height:100dvh;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:radial-gradient(at 50% 46%,#27713e33,#0000 63%);flex-direction:column;margin:0 auto;display:flex;overflow:hidden}.top-hud{background:linear-gradient(#1b1308,#493016 48%,#120c07);border-bottom:3px ridge #98702a;flex:0 0 43px;justify-content:space-between;align-items:stretch;gap:5px;height:43px;padding:3px 4px 5px;font-family:Georgia,serif;display:flex;box-shadow:0 3px 8px #000b}.hud-box{color:#fff52c;text-shadow:1px 2px #4f2600;background:linear-gradient(#100e08,#28200e);border:2px ridge #98752e;border-radius:5px;justify-content:center;align-items:center;gap:7px;min-width:0;padding:2px 8px;font-family:Trebuchet MS,sans-serif;font-size:clamp(.85rem,4vw,1.15rem);font-weight:900;display:flex;box-shadow:inset 0 0 7px #000}.score-box{flex:37%;justify-content:flex-start}.score-icon{color:#e7eef1;filter:drop-shadow(1px 2px 1px #000);font-size:1.35rem}.progress-strip{background:#10251a;border-bottom:1px solid #c69b42;flex:0 0 7px;height:7px;padding:1px}.meter{background:#1c1709;height:100%;overflow:hidden}.meter-fill{background:linear-gradient(90deg,#0878c9,#37c9ff,#c3f5ff);width:0;height:100%;transition:width .25s}.board-wrap{background:radial-gradient(at 15% 13%,#55d7aa55 0 2%,#0000 19%),radial-gradient(at 82% 10%,#b4d04466 0 3%,#0000 21%),radial-gradient(at 22% 91%,#48d8c566 0 3%,#0000 20%),radial-gradient(at 80% 91%,#65b83d66 0 3%,#0000 20%),linear-gradient(#144d30 0%,#188c79 4%,#075582 9%,#081f59 14%,#0b456a 18%,#1a5939 22%,#1c4328 78%,#104c50 82%,#087b9c 88%,#12a49a 94%,#204d28 100%);flex:auto;justify-content:center;align-items:center;min-height:0;padding:clamp(24px,7vh,150px) 4px;display:flex;position:relative;box-shadow:inset 0 10px 12px #0008,inset 0 -12px 14px #0009}.board-wrap:before,.board-wrap:after{content:"";pointer-events:none;filter:drop-shadow(0 2px 2px #071a0b);background:radial-gradient(at 12% 100%,#9baf32 0 8%,#0000 9%),radial-gradient(at 24% 0,#2a7f33 0 11%,#0000 12%),radial-gradient(at 79% 100%,#65a934 0 10%,#0000 11%),radial-gradient(at 92% 10%,#c1c94b 0 8%,#0000 9%);height:35px;position:absolute;left:0;right:0}.board-wrap:before{top:0}.board-wrap:after{bottom:0;transform:rotate(180deg)}.board{z-index:1;aspect-ratio:1;background:#6d4818;border:3px ridge #8d5b19;grid-template-rows:repeat(9,minmax(0,1fr));grid-template-columns:repeat(9,minmax(0,1fr));gap:1px;width:min(100%,100dvh - 260px);max-height:100%;padding:3px;display:grid;position:relative;box-shadow:0 6px 11px #000b,inset 0 0 8px #211206}.cell{cursor:pointer;background:radial-gradient(at 20% 18%,#fff2 0 2%,#0000 18%),radial-gradient(at 78% 80%,#39230855 0 5%,#0000 24%),repeating-linear-gradient(135deg,#a47a2c22 0 2px,#0000 2px 6px),linear-gradient(145deg,#9b7528,#c59c3e 48%,#80601f);border:1px solid #614312;border-radius:2px;place-items:center;min-width:0;min-height:0;padding:0;transition:filter .12s,transform .12s;display:grid;position:relative;overflow:hidden}.cell:hover{filter:brightness(1.25)}.cell:focus-visible{z-index:2;outline-offset:-3px;outline:2px solid #fff26b}.cell.selected{z-index:1;outline-offset:-3px;filter:brightness(1.35);outline:3px solid #f5ff8b}.cell.tutorial-target{border-color:#57e7ff;animation:1.2s ease-in-out infinite alternate tutorial-target-pulse;box-shadow:inset 0 0 14px #57e7ff55,0 0 12px #57e7ff99}@keyframes tutorial-target-pulse{to{filter:brightness(1.45)}}.cell.travel-source .ball{visibility:hidden}.cell:disabled{cursor:default}.ball{aspect-ratio:1;border:2px solid color-mix(in srgb, var(--ball-color), white 35%);perspective:70px;width:88%;transform-style:preserve-3d;color:#fff9d8;text-shadow:0 0 3px white, 0 0 6px var(--ball-color), 1px 2px 2px #170f25;background:radial-gradient(circle at 30% 24%, #fff9 0 6%, transparent 23%), radial-gradient(circle at 38% 30%, color-mix(in srgb, var(--ball-color), white 15%), var(--ball-color) 55%, #17101e 100%);box-shadow:inset 0 0 0 2px #140b1988, inset 0 0 0 4px color-mix(in srgb, var(--ball-color), white 40%), inset -4px -5px 7px #15091b99, 0 2px 3px #100a06cc;pointer-events:none;border-radius:50%;place-items:center;font-family:Trebuchet MS,sans-serif;font-size:clamp(.7rem,4.7vw,1.35rem);font-weight:900;line-height:1;animation:.18s ease-out appear;display:grid;position:relative;overflow:hidden}.ball:before{z-index:1;filter:blur(1px);content:"";opacity:0;pointer-events:none;background:linear-gradient(90deg,#0000,#fff4 25%,#fffc 52%,#fff5 72%,#0000);border-radius:50%;width:38%;position:absolute;top:9%;bottom:9%;left:-45%}.cell.selected .ball:before{animation:1s ease-in-out infinite sphere-glint}.ball-mark{z-index:2;text-align:center;backface-visibility:hidden;place-items:center;line-height:1;display:grid;position:absolute;inset:0;transform:translateY(-.06em)}.preview-ball{opacity:.63;border-style:dashed;width:58%;animation:1.3s ease-in-out infinite alternate preview-pulse;transform:scale(.88);box-shadow:0 0 0 2px #fff5,0 1px 4px #000d}.effects-layer{z-index:5;pointer-events:none;position:absolute;inset:0;overflow:visible}.travel-ball{z-index:2;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 0 5px #fff)drop-shadow(0 0 10px #ff8c17);width:36px;margin:0;animation:none;position:absolute}.trail-spark{opacity:0;background:radial-gradient(circle, #fffde0 0 8%, #fff49a 18%, #ffb52e 42%, var(--ball-color) 60%, transparent 76%);filter:drop-shadow(0 0 4px #ffb324)drop-shadow(0 0 8px #f63);mix-blend-mode:screen;border-radius:50%;position:absolute}.ball.exploding{animation:.42s ease-in forwards ball-explode}.ball.special-lightning{color:#f8f8ff;text-shadow:0 0 5px #fff,0 0 9px #9bdcff;background:radial-gradient(circle at 35% 28%,#b7c6d8,#273443 58%,#080d15);border-color:#aab6c6}.ball.special-bomb{color:#b93222;text-shadow:0 0 3px #fff,0 1px 2px #761c12;background:radial-gradient(circle at 35% 28%,#fff,#d9d9d9 52%,#777 100%);border-color:#fff}.ball.special-prism{color:#fff;text-shadow:0 0 4px #fff,0 0 9px #e8c8ff;background:conic-gradient(#f55,#fd5,#5e8,#5df,#a6f,#f5a,#f55);border-color:#fff;box-shadow:inset 0 0 0 3px #fff8,0 0 9px #c8a5ff}.ball.special-boost{color:#fff4a6;text-shadow:0 0 5px #fff,0 0 9px #ffb51c;background:radial-gradient(circle at 35% 28%,#fff5b0,#e4a52b 52%,#713e08);border-color:#ffef9d}.explosion-burst,.explosion-spark{pointer-events:none;border-radius:50%;position:absolute}.explosion-burst{background:radial-gradient(circle, #fff 0 5%, #fff8a0 13%, #ffd33e 28%, #ff651c 48%, var(--ball-color) 62%, transparent 76%);filter:drop-shadow(0 0 8px #ffb329)drop-shadow(0 0 15px #f43);mix-blend-mode:screen}.explosion-spark{filter:drop-shadow(0 0 5px #ff981e);mix-blend-mode:screen;background:radial-gradient(circle,#fffde0 0 12%,#ffec76 28%,#ff701d 65%,#0000 78%)}@keyframes ball-explode{0%{opacity:1;filter:brightness();transform:scale(1)}35%{opacity:1;filter:brightness(2.4);transform:scale(1.35)}to{opacity:0;filter:brightness(2.8);transform:scale(.2)}}@keyframes preview-pulse{0%{filter:brightness(.82)}to{filter:brightness(1.25)}}@keyframes appear{0%{opacity:.4;transform:scale(.35)}to{opacity:1;transform:scale(1)}}@keyframes sphere-glint{0%{opacity:0;transform:translate(0)rotate(18deg)}35%{opacity:.9}78%{opacity:.2;transform:translate(365%)rotate(18deg)}to{opacity:0;transform:translate(420%)rotate(18deg)}}.bottom-controls{background:radial-gradient(at 50% 0,#68883388,#0000 63%),linear-gradient(#192e1b,#071713);flex:0 0 76px;justify-content:center;align-items:center;gap:clamp(8px,4vw,18px);min-height:76px;padding:6px 12px 2px;display:flex}.wood-button{color:#fff0a0;text-shadow:2px 2px #321700;cursor:pointer;background:linear-gradient(#8a6428,#38240f 48%,#805a21);border:3px ridge #bd9144;border-radius:6px;min-width:82px;padding:7px 10px;font-family:Georgia,serif;font-size:1rem;font-weight:900;box-shadow:0 3px 5px #000b,inset 0 0 0 1px #e6bf5a55}.wood-button:hover:not(:disabled){filter:brightness(1.2)}.wood-button:disabled{filter:grayscale(.7)brightness(.65);cursor:default}.restart-orb{aspect-ratio:1;color:#d7eff2;text-shadow:0 2px 4px #001c3d;cursor:pointer;background:radial-gradient(circle at 34% 25%,#ffffffb8 0 4%,#0000 19%),radial-gradient(circle at 40% 35%,#62d6e8,#176c99 50%,#092e52 76%,#030c1a);border:5px ridge #9c793a;border-radius:50%;place-items:center;width:68px;font-family:sans-serif;font-size:1.65rem;display:grid;box-shadow:0 3px 8px #000d,inset 0 0 8px #b8f5ff77}.restart-orb:hover{filter:brightness(1.2)}.overlay{z-index:1;text-align:center;text-shadow:2px 2px #000;background:#141108e0;border:4px ridge #a7782a;place-items:center;display:grid;position:absolute;inset:4px}.overlay[hidden]{display:none}#phase-complete:not([hidden]){animation:.8s ease-out both phase-complete-enter}@keyframes phase-complete-enter{0%{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}.overlay-content{padding:20px}.overlay h2{color:#ffe66b;margin:0 0 8px;font-family:Georgia,serif;font-size:clamp(1.7rem,6vw,2.5rem)}.overlay p{color:#f4e5ac;margin:0 0 18px}@media (width>=600px){.game{min-height:0;margin-top:16px}.board-wrap{padding-top:45px;padding-bottom:45px}}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}@media (orientation:landscape) and (pointer:coarse){body:after{z-index:1000;color:#dceaff;content:"Gire o aparelho para jogar na vertical.";text-align:center;background:#07101f;place-items:center;padding:24px;font:700 1.1rem/1.5 Trebuchet MS,sans-serif;display:grid;position:fixed;inset:0}}:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;--space:#07101f;--panel:#0d192b;--panel-raised:#12223a;--line:#263b5a;--cyan:#57e7ff;--violet:#9d8bff;--text:#e9f4ff;--muted:#91a8c5;background:var(--space);color:var(--text);font-synthesis:none;font-family:Segoe UI,Arial,sans-serif}body{isolation:isolate;background:radial-gradient(at 50% -15%,#194576 0,#0000 55%),radial-gradient(at 100% 80%,#39245b44 0,#0000 40%),linear-gradient(#091426,#050a14 80%);position:relative}.cosmic-scene{z-index:0;pointer-events:none;background:radial-gradient(1px 1px at 23px 37px,#eaf8ffcc 98%,#0000) 0 0/331px 277px,radial-gradient(1px 1px at 107px 83px,#b7d8ffbb 98%,#0000) 0 0/397px 341px,radial-gradient(1.5px 1.5px at 181px 19px,#fffd 98%,#0000) 0 0/449px 383px,radial-gradient(1px 1px at 246px 132px,#b5c9ffbb 98%,#0000) 0 0/367px 311px,radial-gradient(1px 1px at 73px 197px,#d8faffaa 98%,#0000) 0 0/421px 359px,radial-gradient(1.5px 1.5px at 292px 231px,#fffb 98%,#0000) 0 0/487px 419px,radial-gradient(at 9% 64%,#1d77a922,#0000 38%),radial-gradient(at 87% 18%,#6347b322,#0000 34%);position:fixed;inset:0;overflow:hidden}.cosmic-orbit,.cosmic-planet{border-radius:50%;display:block;position:absolute}.cosmic-orbit{border:1px solid #9ecfff44}.cosmic-orbit-large{width:clamp(340px,42vw,560px);height:clamp(92px,12vw,150px);top:22%;right:-132px;transform:rotate(-19deg);box-shadow:0 0 15px #8cb9ff22,inset 0 0 12px #8cb9ff12}.cosmic-planet-large{aspect-ratio:1;opacity:.32;background:radial-gradient(at 28% 24%,#d9efff 0,#90baff 5%,#6e7ee8 17%,#464eb0 38%,#28336f 64%,#121b3d 83%);width:clamp(210px,29vw,390px);top:11%;right:-92px;box-shadow:inset -42px -30px 58px #05091ad9,inset 12px 10px 26px #d6f4ff33,0 0 95px #7385ff2b}.cosmic-orbit-small{border-color:#62e8ff33;width:235px;height:58px;bottom:8%;left:-65px;transform:rotate(24deg);box-shadow:0 0 14px #62e8ff1c}.cosmic-planet-small{aspect-ratio:1;opacity:.28;background:radial-gradient(circle at 34% 28%,#b9fff1,#42bdb5 16%,#176d83 51%,#102440 82%);width:145px;bottom:4%;left:-14px;box-shadow:inset -24px -17px 34px #050c1cbf,0 0 45px #41d9e42b}.game{z-index:1;background:0 0;grid-template:"header""progress""board"minmax(0,1fr)"side"/minmax(0,1fr);gap:14px;width:min(100%,1000px);height:100dvh;min-height:0;margin:0 auto;padding:clamp(14px,3vh,30px);display:grid;position:relative;overflow:hidden}.top-hud{height:auto;box-shadow:none;background:0 0;border:0;grid-area:header;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand score phase";align-items:center;gap:12px;padding:0;font-family:inherit;display:grid}.brand{grid-area:brand;align-items:center;gap:12px;min-width:0;display:flex}.brand-emblem{aspect-ratio:1;width:48px;color:var(--cyan);letter-spacing:-.08em;cursor:default;background:linear-gradient(145deg,#12334d,#10172d);border:1px solid #57e7ff88;border-radius:14px 5px;place-items:center;padding:0;font-size:1rem;font-weight:900;display:grid;box-shadow:inset 0 0 14px #57e7ff22,0 0 22px #57e7ff18}.brand-emblem:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.brand-copy h1{color:var(--text);letter-spacing:.11em;margin:0;font-size:clamp(1.25rem,3vw,1.7rem);font-weight:800;line-height:1}.brand-copy h1 span{color:var(--cyan)}.hud-box{border:1px solid var(--line);min-width:88px;color:var(--text);text-shadow:none;background:linear-gradient(145deg,#12213a,#0b1527);border-radius:12px;gap:9px;padding:9px 12px;font-family:inherit;font-size:1rem;box-shadow:inset 0 1px #ffffff0b,0 8px 22px #0003}.score-box{flex:none;grid-area:score;justify-content:flex-start}.phase-box{color:#e4ddff;background:linear-gradient(145deg,#30265a,#171a35);border:1px solid #9d8bff66;border-radius:12px;grid-area:phase;align-items:center;gap:8px;min-width:76px;padding:8px 11px;display:flex;box-shadow:inset 0 1px #ffffff12,0 8px 22px #0003,0 0 16px #9d8bff12}.phase-icon{aspect-ratio:1;color:#d6cbff;text-shadow:0 0 8px #c5b7ff99;background:#9d8bff20;border:1px solid #c5b7ff55;border-radius:8px 3px;flex:none;place-items:center;width:25px;font-size:.85rem;display:grid}.phase-reading{flex-direction:column;gap:2px;min-width:0;display:flex}.phase-box strong{color:#fff;font-variant-numeric:tabular-nums;font-size:1rem}.score-icon{color:var(--cyan);filter:drop-shadow(0 0 7px #57e7ff88)}.hud-reading{flex-direction:column;gap:2px;min-width:0;display:flex}.hud-label{color:var(--muted);letter-spacing:.14em;font-size:.56rem;font-weight:800}.hud-box strong{color:var(--text);font-variant-numeric:tabular-nums;font-size:1rem}.progress-strip{border:1px solid var(--line);background:#0c1729;border-radius:12px;grid-area:progress;grid-template-columns:minmax(0,1fr);align-items:center;gap:12px;height:auto;padding:11px 14px;display:grid}.sr-only{clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;width:1px;height:1px;padding:0;position:absolute;overflow:hidden}.meter{background:#060d19;border:1px solid #243954;border-radius:99px;height:16px;position:relative;overflow:visible;box-shadow:inset 0 1px 3px #000a}.meter-fill{border-radius:inherit;background:linear-gradient(90deg, #2689ff, var(--cyan), #b8f8ff);height:100%;transition:width .35s;position:relative;box-shadow:0 0 12px #57e7ff77}.meter-ship{z-index:1;filter:drop-shadow(0 0 5px #57e7ff);font-size:1.3rem;line-height:1;position:absolute;top:50%;right:-14px;transform:translateY(-50%)}.board-wrap{background:radial-gradient(at 50% 0,#154a7244,#0000 60%),linear-gradient(145deg,#0c192b,#091323 68%,#11152b);border:1px solid #294466;border-radius:20px;flex:auto;grid-area:board;min-height:0;padding:24px;overflow:hidden;box-shadow:inset 0 1px #ffffff0a,0 18px 45px #0005;container-type:size}.board-wrap:before,.board-wrap:after{border:0;border-color:var(--cyan);filter:drop-shadow(0 0 5px #57e7ff66);background:0 0;border-style:solid;border-radius:3px;width:46px;height:46px}.board-wrap:before{border-top-width:2px;border-left-width:2px;top:13px;left:13px;right:auto}.board-wrap:after{border-bottom-width:2px;border-right-width:2px;bottom:13px;left:auto;right:13px;transform:none}.board{background:#14243b;border:1px solid #365476;border-radius:13px;gap:3px;padding:5px;box-shadow:0 0 0 1px #57e7ff10,0 14px 35px #0008,inset 0 0 25px #57e7ff08}.cell{background:linear-gradient(145deg,#13223a,#0b1527);border:1px solid #526c922e;border-radius:5px;transition:border-color .15s,background .15s,box-shadow .15s,transform .15s}.cell:hover:not(:disabled){z-index:1;filter:none;background:linear-gradient(145deg,#1b3550,#12213b);border-color:#57e7ff99;box-shadow:0 0 12px #57e7ff22}.cell:focus-visible{outline-color:var(--cyan)}.cell.selected{outline-color:var(--cyan);filter:brightness(1.2);box-shadow:inset 0 0 15px #57e7ff38,0 0 12px #57e7ff55}.ball{box-shadow:inset 0 0 0 2px #07101f99, inset 0 0 0 4px color-mix(in srgb, var(--ball-color), white 45%), inset -4px -5px 7px #07101f99, 0 0 12px color-mix(in srgb, var(--ball-color), transparent 45%);border-width:2px}.preview-ball{opacity:.55;box-shadow:0 0 0 1px #57e7ff77,0 0 12px #57e7ff33}.travel-ball{filter:drop-shadow(0 0 7px #57e7ff)drop-shadow(0 0 14px #7f8cff)}.trail-spark{background:radial-gradient(circle, #fff 0 15%, #baf8ff 28%, #57e7ff 58%, var(--ball-color) 74%, transparent 84%);filter:drop-shadow(0 0 2px #57e7ff)drop-shadow(0 0 4px #9d8bff)}.explosion-burst{background:radial-gradient(circle, #fff 0 5%, #baf8ff 16%, #57e7ff 34%, #688bff 52%, var(--ball-color) 66%, transparent 78%);filter:drop-shadow(0 0 9px #57e7ff)drop-shadow(0 0 16px #9d8bff)}.explosion-spark{filter:drop-shadow(0 0 6px #57e7ff);background:radial-gradient(circle,#fff 0 12%,#baf8ff 28%,#57e7ff 65%,#0000 78%)}.ball.special-lightning{box-shadow:inset 0 0 0 2px #dff8ff88,0 0 14px #57e7ff88}.ball.special-bomb{box-shadow:inset 0 0 0 2px #fff8,0 0 14px #ff718b77}.ball.special-prism{box-shadow:inset 0 0 0 3px #fff8,0 0 15px #b18bff99}.ball.special-boost{box-shadow:inset 0 0 0 2px #fff6,0 0 14px #ffd66b77}.side-panel{flex-direction:column;grid-area:side;align-self:stretch;gap:12px;min-width:0;display:flex}.save-status{color:var(--muted);text-align:center;margin:0;font:600 .65rem/1.35 Trebuchet MS,sans-serif}.bottom-controls{border:1px solid var(--line);background:linear-gradient(145deg,#10203a,#0b1527);border-radius:14px;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr) 42px;align-items:center;gap:8px;min-height:0;padding:12px;display:grid}.bottom-controls[hidden]{display:none}.wood-button{color:#ddecff;letter-spacing:.05em;min-width:0;text-shadow:none;background:linear-gradient(145deg,#1c3352,#14223a);border:1px solid #45628a;border-radius:9px;padding:11px 8px;font-family:inherit;font-size:.69rem;font-weight:800;transition:border-color .15s,box-shadow .15s,transform .15s,filter .15s;box-shadow:inset 0 1px #ffffff12,0 5px 14px #0004}.wood-button:hover:not(:disabled){border-color:var(--cyan);filter:none;box-shadow:inset 0 1px #ffffff18,0 0 16px #57e7ff2b}.wood-button:active:not(:disabled){transform:translateY(1px)}.wood-button:disabled{filter:grayscale(.6)brightness(.65)}.restart-orb{width:52px;color:var(--cyan);text-shadow:0 0 8px #57e7ff99;background:radial-gradient(circle at 35% 25%,#265b78,#13233f 70%);border:1px solid #57e7ff88;box-shadow:inset 0 0 12px #57e7ff22,0 0 16px #57e7ff1c}.sound-toggle{aspect-ratio:1;width:42px;color:var(--cyan);background:linear-gradient(145deg,#12334d,#10172d);border:1px solid #57e7ff66;border-radius:11px;place-items:center;font-size:1.15rem;line-height:1;display:grid;box-shadow:inset 0 1px #ffffff12,0 0 14px #57e7ff18}.sound-toggle[aria-pressed=false]{border-color:var(--line);color:var(--muted);box-shadow:none;background:#101a2b}.tutorial-panel{border:1px solid var(--line);background:linear-gradient(145deg,#10203a,#0b1527);border-radius:14px;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:8px;display:grid}.tutorial-panel[hidden]{display:none}.tutorial-copy{min-width:0}.tutorial-step{color:var(--violet);letter-spacing:.08em;text-transform:uppercase;margin:0 0 2px;font-size:.55rem;font-weight:800}.tutorial-copy strong{color:var(--text);font-size:.72rem}.tutorial-instruction{color:var(--muted);margin:3px 0 0;font-size:.62rem;line-height:1.25}.tutorial-actions{gap:5px;display:flex}.tutorial-actions .wood-button{white-space:nowrap;padding:8px 7px;font-size:.56rem}.overlay{border:1px solid var(--cyan);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-shadow:none;background:#07101fe8;border-radius:16px;inset:10px;box-shadow:inset 0 0 50px #57e7ff12,0 0 28px #57e7ff22}.overlay h2{color:var(--cyan);letter-spacing:.05em;font-family:inherit}.overlay p{color:#b9cce2}@media (width<=760px){.game{width:min(100%,560px);height:100dvh;min-height:0;padding:max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));grid-template:"header""progress""board"minmax(0,1fr)"side"/minmax(0,1fr);gap:10px;margin:0 auto}.top-hud{gap:8px}.brand{padding:2px 2px 5px}.brand-emblem{border-radius:12px 4px;width:40px}.hud-box{gap:6px;min-width:0;padding:8px}.score-icon{font-size:1.1rem}.hud-label{letter-spacing:.08em;font-size:.5rem}.hud-box strong{font-size:.92rem}.progress-strip{gap:9px;padding:9px 11px}.progress-strip>span{font-size:.63rem}.board-wrap{border-radius:17px;padding:16px}.board-wrap:before{top:9px;left:9px}.board-wrap:after{bottom:9px;right:9px}.side-panel{gap:8px}.bottom-controls{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr) 38px;padding:8px}.wood-button{padding:10px 5px;font-size:.65rem}.restart-orb{width:46px}.sound-toggle{width:38px}.tutorial-actions .wood-button{padding:7px 5px;font-size:.52rem}}@media (width>=761px) and (width<=1100px){.game{width:min(100%,960px);height:100dvh;min-height:0;padding:max(18px, env(safe-area-inset-top)) clamp(18px, 4vw, 36px) max(18px, env(safe-area-inset-bottom));grid-template:"header""progress""board"minmax(0,1fr)"side"/minmax(0,1fr);gap:14px}.top-hud{gap:12px}.brand{padding:4px 4px 8px}.brand-emblem{width:48px}.hud-box{gap:10px;padding:12px 14px}.hud-label{font-size:.62rem}.hud-box strong{font-size:1.08rem}.progress-strip{padding:14px 18px}.board-wrap{border-radius:20px;padding:clamp(20px,3vw,30px)}.side-panel{gap:12px}.bottom-controls{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 42px;padding:12px}.wood-button{padding:13px 10px;font-size:.75rem}.restart-orb{width:56px}}@media (width<=380px){.game{padding-left:8px;padding-right:8px}.top-hud{gap:6px}.hud-box{padding:7px 6px}.phase-box{gap:5px;min-width:68px;padding:7px}.phase-icon{width:22px}.board-wrap{padding:12px}.board{gap:2px;padding:4px}}@media (height<=680px) and (width<=760px){.game{grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;padding-top:6px;padding-bottom:6px}.top-hud{gap:4px}.brand{padding:0 2px 3px}.brand-emblem{width:34px}.hud-box{padding:6px}.progress-strip{padding:6px 9px}.board-wrap{padding:8px}.side-panel{gap:5px}.bottom-controls{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 34px;padding:5px}.wood-button{padding:7px 4px}.restart-orb{width:40px}.sound-toggle{width:34px}}@media (width>=761px) and (width<=1100px) and (height<=700px){.game{grid-template-rows:auto auto minmax(0,1fr) auto;gap:6px;padding-top:6px;padding-bottom:6px}.top-hud{gap:6px}.brand{padding:0 2px 3px}.brand-emblem{width:38px}.hud-box{padding:7px 9px}.progress-strip{padding:7px 10px}.board-wrap{padding:10px}.side-panel{gap:6px}.bottom-controls{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr) 36px;padding:6px}.wood-button{padding:8px 5px;font-size:.68rem}.restart-orb{width:44px}.sound-toggle{width:36px}}@supports (width:1cqw) and (width:1cqh){.board{width:min(100cqw,100cqh)}}</style>
+</head>
+<body>
+  <div class="cosmic-scene" aria-hidden="true">
+    <span class="cosmic-orbit cosmic-orbit-large"></span>
+    <span class="cosmic-planet cosmic-planet-large"></span>
+    <span class="cosmic-orbit cosmic-orbit-small"></span>
+    <span class="cosmic-planet cosmic-planet-small"></span>
+  </div>
+  <main class="game">
+    <header class="top-hud" aria-label="LinesX. Informações da partida">
+      <div class="brand">
+        <button class="brand-emblem" id="brand-easter-egg" type="button" aria-label="LinesX">LX</button>
+        <div class="brand-copy">
+          <h1>Lines<span>X</span></h1>
+        </div>
+      </div>
+      <div class="hud-box score-box">
+        <span class="score-icon" aria-hidden="true">◉</span>
+        <div class="hud-reading">
+          <span class="hud-label">PONTOS</span>
+          <strong id="score">0</strong>
+        </div>
+      </div>
+      <div class="phase-box" aria-label="Fase atual">
+        <span class="phase-icon" aria-hidden="true">✦</span>
+        <div class="phase-reading">
+          <span class="hud-label">FASE</span>
+          <strong id="phase">1</strong>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-strip" aria-label="Progresso do nível">
+      <div class="meter" role="progressbar" aria-label="Progresso do nível" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0">
+        <div class="meter-fill" id="meter-fill"><span class="meter-ship" aria-hidden="true">🚀</span></div>
+      </div>
+      <span class="sr-only" id="progress-label">0 de 30 esferas</span>
+    </div>
+
+    <section class="board-wrap" aria-label="Tabuleiro">
+      <div class="board" id="board" role="group" aria-label="Tabuleiro 9 por 9">
+        <div class="effects-layer" id="effects-layer" aria-hidden="true"></div>
+      </div>
+      <div class="overlay" id="game-over" hidden>
+        <div class="overlay-content">
+          <h2>Fim de jogo</h2>
+          <p>Não há jogadas possíveis.</p>
+          <button class="wood-button" id="play-again" type="button">JOGAR DE NOVO</button>
+        </div>
+      </div>
+      <div class="overlay" id="phase-complete" hidden>
+        <div class="overlay-content">
+          <h2>Parabéns!</h2>
+          <p id="phase-complete-message"></p>
+          <button class="wood-button" id="continue-phase" type="button">PRÓXIMA FASE</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side-panel" aria-label="Controles e instruções">
+      <nav class="bottom-controls" aria-label="Controles da partida">
+        <button class="wood-button" id="undo" type="button" disabled>↶ DESFAZER</button>
+        <button class="restart-orb" id="restart" type="button" aria-label="Novo jogo" title="Novo jogo">↻</button>
+        <button class="wood-button" id="redo" type="button" disabled>REFAZER ↷</button>
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Ativar música e efeitos sonoros" aria-pressed="false" title="Ativar música e efeitos sonoros">♪</button>
+      </nav>
+      <p class="save-status" id="save-status" role="status">O progresso é salvo automaticamente neste dispositivo.</p>
+      <section class="tutorial-panel" id="tutorial-panel" aria-label="Treino das bolinhas especiais" hidden>
+        <div class="tutorial-copy" aria-live="polite">
+          <p class="tutorial-step" id="tutorial-step"></p>
+          <strong id="tutorial-title"></strong>
+          <p class="tutorial-instruction" id="tutorial-instruction"></p>
+        </div>
+        <div class="tutorial-actions">
+          <button class="wood-button" id="tutorial-next" type="button" disabled>PRÓXIMA</button>
+          <button class="wood-button" id="tutorial-exit" type="button">SAIR</button>
+        </div>
+      </section>
+      <p class="sr-only" id="message" role="status" aria-live="polite"></p>
+    </aside>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const SIZE = 9;
+      const LINE_LENGTH = 5;
+      const SAVE_KEY = "linesx-poki-progress-v1";
+      const pokiSdk = window.PokiSDK;
+      const COLORS = [
+        { name: "cometa", color: "#ff5c7a", mark: "☄" },
+        { name: "sol", color: "#ffd166", mark: "☀" },
+        { name: "netuno", color: "#4dd9ff", mark: "♆" },
+        { name: "terra", color: "#72f0b3", mark: "♁" },
+        { name: "lua", color: "#ad8cff", mark: "☾" },
+        { name: "estrela", color: "#ff8ac8", mark: "✧" },
+        { name: "saturno", color: "#ffa66e", mark: "♄" }
+      ];
+      const SPECIALS = {
+        lightning: { name: "raio", color: "#273443", mark: "ϟ" },
+        bomb: { name: "bomba", color: "#dedede", mark: "✹" },
+        prism: { name: "prismática", color: "#bb78e8", mark: "✦" },
+        boost: { name: "impulso", color: "#e4a52b", mark: "⬟" }
+      };
+      const DIRECTIONS = [[1, 0], [0, 1], [1, 1], [1, -1]];
+      const boardElement = document.querySelector("#board");
+      const effectsElement = document.querySelector("#effects-layer");
+      const scoreElement = document.querySelector("#score");
+      const phaseElement = document.querySelector("#phase");
+      const messageElement = document.querySelector("#message");
+      const progressElement = document.querySelector("#progress-label");
+      const meterElement = document.querySelector(".meter");
+      const meterFillElement = document.querySelector("#meter-fill");
+      const gameOverElement = document.querySelector("#game-over");
+      const phaseCompleteElement = document.querySelector("#phase-complete");
+      const phaseCompleteMessageElement = document.querySelector("#phase-complete-message");
+      const continuePhaseButton = document.querySelector("#continue-phase");
+      const undoButton = document.querySelector("#undo");
+      const redoButton = document.querySelector("#redo");
+      const soundToggleButton = document.querySelector("#sound-toggle");
+      const saveStatusElement = document.querySelector("#save-status");
+      const controlsElement = document.querySelector(".bottom-controls");
+      const brandEasterEggButton = document.querySelector("#brand-easter-egg");
+      const tutorialPanel = document.querySelector("#tutorial-panel");
+      const tutorialStepElement = document.querySelector("#tutorial-step");
+      const tutorialTitleElement = document.querySelector("#tutorial-title");
+      const tutorialInstructionElement = document.querySelector("#tutorial-instruction");
+      const tutorialNextButton = document.querySelector("#tutorial-next");
+      const tutorialExitButton = document.querySelector("#tutorial-exit");
+
+      let board;
+      let cells;
+      let preview;
+      let undoStack = [];
+      let redoStack = [];
+      let selected = null;
+      let score = 0;
+      let level = 1;
+      let clearedThisLevel = 0;
+      let consecutiveClears = 0;
+      let gameOver = false;
+      let phaseComplete = false;
+      let isAnimating = false;
+      let pokiReady = false;
+      let pokiGameplayActive = false;
+      let pokiGameplayStarted = false;
+      let pokiPendingGameplayStart = false;
+      let pokiAdActive = false;
+      let saveStorageAvailable = true;
+      let movingFrom = null;
+      let soundEnabled = false;
+      let audioContext = null;
+      let audioMaster = null;
+      let musicTimer = null;
+      let musicChordIndex = 0;
+      let training = null;
+      let logoTapCount = 0;
+      let logoTapTimer = null;
+
+      const TRAINING_STEPS = [
+        {
+          special: "prism",
+          title: "Arco-íris",
+          instruction: "Ela completa uma linha de qualquer cor. Toque no espaço pulsante.",
+          result: "A prismática completou a linha: ela é coringa, mas não explode uma área extra."
+        },
+        {
+          special: "lightning",
+          title: "Raio",
+          instruction: "Mova o raio para a linha. Ao explodir, ele limpa a linha e a coluna inteiras.",
+          result: "O raio limpou a linha e a coluna completas."
+        },
+        {
+          special: "lightning",
+          secondarySpecial: "bomb",
+          title: "Raio e bomba",
+          instruction: "Mova o raio para a linha com a bomba branca. O raio limpa linha e coluna; a bomba é removida, mas não dispara outra explosão.",
+          result: "Só o efeito do raio foi ativado. A bomba foi removida sem combinar uma segunda explosão."
+        },
+        {
+          special: "bomb",
+          title: "Bomba",
+          instruction: "A bomba completa a linha como coringa e explode a área 3×3 ao redor.",
+          result: "A bomba explodiu a área 3×3 ao redor dela, além das esferas da linha."
+        },
+        {
+          special: "boost",
+          title: "Impulso",
+          instruction: "Complete a linha com o impulso para ganhar pontos e progresso extra.",
+          result: "O impulso deu +75 pontos e +10 de progresso, além da pontuação da linha."
+        }
+      ];
+
+      const AMBIENT_CHORDS = [
+        [261.63, 329.63, 392],
+        [220, 261.63, 329.63],
+        [174.61, 220, 261.63],
+        [196, 246.94, 293.66]
+      ];
+
+      function callPoki(method, ...args) {
+        if (!pokiSdk || typeof pokiSdk[method] !== "function") return undefined;
+        try {
+          return pokiSdk[method](...args);
+        } catch (error) {
+          console.error(`Poki SDK ${method} failed.`, error);
+          return undefined;
+        }
+      }
+
+      function startPokiGameplay() {
+        if (!pokiSdk) return;
+        if (!pokiReady) {
+          pokiPendingGameplayStart = true;
+          return;
+        }
+        if (pokiGameplayActive || pokiAdActive) return;
+        pokiPendingGameplayStart = false;
+        pokiGameplayStarted = true;
+        callPoki("gameplayStart");
+        pokiGameplayActive = true;
+      }
+
+      function stopPokiGameplay() {
+        if (pokiPendingGameplayStart && !pokiGameplayActive) {
+          pokiPendingGameplayStart = false;
+          pokiGameplayStarted = false;
+          return;
+        }
+        if (!pokiGameplayActive) return;
+        pokiGameplayActive = false;
+        callPoki("gameplayStop");
+      }
+
+      async function runPokiCommercialBreak() {
+        if (!pokiReady || !pokiSdk || typeof pokiSdk.commercialBreak !== "function") return;
+        pokiAdActive = true;
+        updateAudioOutput();
+        try {
+          await Promise.resolve(pokiSdk.commercialBreak(() => {
+            pokiAdActive = true;
+            updateAudioOutput();
+          }));
+        } catch (error) {
+          console.error("Poki commercial break failed.", error);
+        } finally {
+          pokiAdActive = false;
+          updateAudioOutput();
+        }
+      }
+
+      async function initializePokiSdk() {
+        if (!pokiSdk) return;
+        try {
+          if (typeof pokiSdk.init === "function") await pokiSdk.init();
+        } catch (error) {
+          console.error("Poki SDK initialization failed; continuing without platform services.", error);
+        } finally {
+          pokiReady = true;
+          callPoki("gameLoadingFinished");
+          if (pokiPendingGameplayStart) startPokiGameplay();
+        }
+      }
+
+      function updateAudioOutput() {
+        if (audioContext === null || audioMaster === null) return;
+        audioMaster.gain.setTargetAtTime(
+          soundEnabled && !pokiAdActive ? 0.65 : 0,
+          audioContext.currentTime,
+          0.2
+        );
+      }
+
+      function prepareAudio() {
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) {
+          soundToggleButton.disabled = true;
+          soundToggleButton.setAttribute("aria-label", "Áudio não disponível neste navegador");
+          soundToggleButton.title = "Áudio não disponível neste navegador";
+          return false;
+        }
+
+        if (audioContext === null) {
+          audioContext = new AudioContextConstructor();
+          audioMaster = audioContext.createGain();
+          audioMaster.gain.value = 0;
+          audioMaster.connect(audioContext.destination);
+        }
+
+        if (audioContext.state === "suspended") {
+          audioContext.resume().catch((error) => {
+            console.error("Não foi possível iniciar o áudio do LinesX.", error);
+          });
+        }
+
+        updateAudioOutput();
+        return true;
+      }
+
+      function playAmbientChord() {
+        if (!soundEnabled || audioContext === null || audioMaster === null) return;
+
+        const now = audioContext.currentTime;
+        const chord = AMBIENT_CHORDS[musicChordIndex];
+        musicChordIndex = (musicChordIndex + 1) % AMBIENT_CHORDS.length;
+
+        chord.forEach((frequency) => {
+          const oscillator = audioContext.createOscillator();
+          const volume = audioContext.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.value = frequency;
+          volume.gain.setValueAtTime(0, now);
+          volume.gain.linearRampToValueAtTime(0.055, now + 1.8);
+          volume.gain.setValueAtTime(0.055, now + 4.5);
+          volume.gain.linearRampToValueAtTime(0, now + 6);
+          oscillator.connect(volume);
+          volume.connect(audioMaster);
+          oscillator.start(now);
+          oscillator.stop(now + 6.05);
+        });
+      }
+
+      function startAmbientMusic() {
+        if (!prepareAudio() || musicTimer !== null) return;
+        playAmbientChord();
+        musicTimer = window.setInterval(playAmbientChord, 6000);
+      }
+
+      function playExplosionSound() {
+        if (!soundEnabled || audioContext === null || audioMaster === null) return;
+
+        const now = audioContext.currentTime;
+        const boom = audioContext.createOscillator();
+        const boomVolume = audioContext.createGain();
+        boom.type = "sine";
+        boom.frequency.setValueAtTime(115, now);
+        boom.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+        boomVolume.gain.setValueAtTime(0.16, now);
+        boomVolume.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        boom.connect(boomVolume);
+        boomVolume.connect(audioMaster);
+        boom.start(now);
+        boom.stop(now + 0.31);
+
+        const noiseBuffer = audioContext.createBuffer(1, Math.floor(audioContext.sampleRate * 0.22), audioContext.sampleRate);
+        const noiseData = noiseBuffer.getChannelData(0);
+        for (let index = 0; index < noiseData.length; index += 1) {
+          noiseData[index] = (Math.random() * 2 - 1) * (1 - index / noiseData.length);
+        }
+        const noise = audioContext.createBufferSource();
+        const noiseFilter = audioContext.createBiquadFilter();
+        const noiseVolume = audioContext.createGain();
+        noise.buffer = noiseBuffer;
+        noiseFilter.type = "lowpass";
+        noiseFilter.frequency.value = 700;
+        noiseVolume.gain.setValueAtTime(0.12, now);
+        noiseVolume.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        noise.connect(noiseFilter);
+        noiseFilter.connect(noiseVolume);
+        noiseVolume.connect(audioMaster);
+        noise.start(now);
+        noise.stop(now + 0.23);
+      }
+
+      function toggleSound() {
+        soundEnabled = !soundEnabled;
+        soundToggleButton.setAttribute("aria-pressed", String(soundEnabled));
+        soundToggleButton.setAttribute(
+          "aria-label",
+          soundEnabled ? "Desativar música e efeitos sonoros" : "Ativar música e efeitos sonoros"
+        );
+        soundToggleButton.title = soundEnabled
+          ? "Desativar música e efeitos sonoros"
+          : "Ativar música e efeitos sonoros";
+        soundToggleButton.textContent = soundEnabled ? "♫" : "♪";
+
+        if (soundEnabled) {
+          startAmbientMusic();
+        } else {
+          if (musicTimer !== null) window.clearInterval(musicTimer);
+          musicTimer = null;
+          updateAudioOutput();
+        }
+      }
+
+      function randomColor() {
+        return Math.floor(Math.random() * COLORS.length);
+      }
+
+      function createPiece(special = null, color = randomColor()) {
+        return { color: special === "prism" ? null : color, special, triggeredInTurn: false };
+      }
+
+      function isMatchWildcard(piece) {
+        return piece.special === "prism" || piece.special === "lightning" || piece.special === "bomb";
+      }
+
+      function randomPiece() {
+        const roll = Math.random();
+        if (roll < 0.05) return createPiece("lightning");
+        if (level >= 3 && roll < 0.13) return createPiece("bomb");
+        return createPiece();
+      }
+
+      function pieceAppearance(piece) {
+        return piece.special === null ? COLORS[piece.color] : SPECIALS[piece.special];
+      }
+
+      function randomPreview() {
+        const empty = [];
+        board.forEach((piece, index) => {
+          if (piece === null) empty.push(index);
+        });
+
+        const upcoming = [];
+        for (let index = 0; index < Math.min(3, empty.length); index += 1) {
+          const randomIndex = Math.floor(Math.random() * empty.length);
+          const [cellIndex] = empty.splice(randomIndex, 1);
+          upcoming.push({ index: cellIndex, piece: randomPiece() });
+        }
+        return upcoming;
+      }
+
+      function relocatePreview(destination, vacatedCell) {
+        preview = preview.map((ball) => ball.index === destination
+          ? { ...ball, index: vacatedCell }
+          : ball);
+      }
+
+      function seedBoard() {
+        const previewCells = new Set(preview.map((ball) => ball.index));
+        const empty = board
+          .map((piece, index) => piece === null && !previewCells.has(index) ? index : -1)
+          .filter((index) => index !== -1);
+
+        for (let index = 0; index < Math.min(3, empty.length); index += 1) {
+          const randomIndex = Math.floor(Math.random() * empty.length);
+          const [cellIndex] = empty.splice(randomIndex, 1);
+          board[cellIndex] = createPiece();
+        }
+      }
+
+      function renderTrainingPanel() {
+        const active = training !== null;
+        controlsElement.hidden = active;
+        tutorialPanel.hidden = !active;
+        if (!active) return;
+
+        const completed = training.stepIndex >= TRAINING_STEPS.length;
+        const step = completed ? null : TRAINING_STEPS[training.stepIndex];
+        tutorialStepElement.textContent = completed
+          ? "TREINO COMPLETO"
+          : `JOGADA ${training.stepIndex + 1} DE ${TRAINING_STEPS.length}`;
+        tutorialTitleElement.textContent = completed ? "Você praticou todas as especiais!" : step.title;
+        tutorialInstructionElement.textContent = completed
+          ? "Você já pode voltar à partida e usar as especiais por conta própria."
+          : training.moveComplete ? step.result : step.instruction;
+        tutorialNextButton.textContent = completed ? "VOLTAR" : "PRÓXIMA";
+        tutorialNextButton.disabled = isAnimating || (!completed && !training.moveComplete);
+        tutorialExitButton.disabled = isAnimating;
+      }
+
+      function render() {
+        const previewByCell = new Map(preview.map((ball) => [ball.index, ball.piece]));
+        for (let index = 0; index < board.length; index += 1) {
+          const cell = cells[index];
+          const piece = board[index];
+          const previewPiece = previewByCell.get(index);
+          const row = Math.floor(index / SIZE);
+          const column = index % SIZE;
+          cell.classList.toggle("selected", selected === index);
+          cell.classList.toggle(
+            "tutorial-target",
+            training !== null && !training.moveComplete && index === training.targetIndex
+          );
+          cell.classList.toggle("travel-source", movingFrom === index);
+          cell.disabled = gameOver || phaseComplete || isAnimating || (training !== null && (
+            training.moveComplete || training.stepIndex >= TRAINING_STEPS.length
+          ));
+          cell.setAttribute("aria-pressed", selected === index ? "true" : "false");
+          const displayedPiece = piece === null ? previewPiece : piece;
+          cell.setAttribute("aria-label", displayedPiece === undefined
+              ? `Linha ${row + 1}, coluna ${column + 1}, vazio`
+              : `Linha ${row + 1}, coluna ${column + 1}, ${piece === null ? "próxima esfera" : "esfera"} ${pieceAppearance(displayedPiece).name}`);
+          const displayedClass = displayedPiece === undefined
+            ? null
+            : `ball${piece === null ? " preview-ball" : ""}${displayedPiece.special ? ` special-${displayedPiece.special}` : ""}`;
+          let ball = cell.firstElementChild;
+
+          if (displayedClass === null) {
+            if (ball) ball.remove();
+          } else {
+            const appearance = pieceAppearance(displayedPiece);
+            if (ball && (
+              ball.className !== displayedClass ||
+              ball.style.getPropertyValue("--ball-color") !== appearance.color ||
+              !ball.querySelector(".ball-mark") ||
+              ball.querySelector(".ball-mark").textContent !== appearance.mark
+            )) {
+              ball.remove();
+              ball = null;
+            }
+
+            if (!ball) {
+              ball = document.createElement("span");
+              ball.className = displayedClass;
+              ball.style.setProperty("--ball-color", appearance.color);
+              const mark = document.createElement("span");
+              mark.className = "ball-mark";
+              mark.textContent = appearance.mark;
+              ball.append(mark);
+              ball.setAttribute("aria-hidden", "true");
+              cell.append(ball);
+            }
+          }
+        }
+
+        scoreElement.textContent = score.toLocaleString("pt-BR");
+        phaseElement.textContent = String(level);
+        const target = level * 30;
+        const progress = Math.min(clearedThisLevel, target);
+        progressElement.textContent = `${progress} de ${target} esferas`;
+        meterFillElement.style.width = `${(progress / target) * 100}%`;
+        meterElement.setAttribute("aria-valuemax", String(target));
+        meterElement.setAttribute("aria-valuenow", String(progress));
+        meterElement.setAttribute("aria-valuetext", `${progress} de ${target} esferas`);
+        undoButton.disabled = isAnimating || phaseComplete || undoStack.length === 0;
+        redoButton.disabled = isAnimating || phaseComplete || redoStack.length === 0;
+        document.querySelector("#restart").disabled = isAnimating;
+        renderTrainingPanel();
+      }
+
+      function newGame() {
+        if (isAnimating) return;
+        training = null;
+        board = Array(SIZE * SIZE).fill(null);
+        selected = null;
+        undoStack = [];
+        redoStack = [];
+        score = 0;
+        level = 1;
+        clearedThisLevel = 0;
+        consecutiveClears = 0;
+        gameOver = false;
+        phaseComplete = false;
+        preview = [];
+        gameOverElement.hidden = true;
+        phaseCompleteElement.hidden = true;
+        messageElement.textContent = "Selecione uma esfera para começar.";
+        const empty = Array.from({ length: board.length }, (_, index) => index);
+        for (let index = 0; index < 3; index += 1) {
+          const [cellIndex] = empty.splice(Math.floor(Math.random() * empty.length), 1);
+          board[cellIndex] = createPiece();
+        }
+        preview = randomPreview();
+        render();
+        savePersistentGame();
+      }
+
+      async function restartGame() {
+        if (isAnimating) return;
+        const shouldOfferAd = pokiGameplayStarted;
+        stopPokiGameplay();
+        if (shouldOfferAd) {
+          isAnimating = true;
+          render();
+          await runPokiCommercialBreak();
+          isAnimating = false;
+        }
+        newGame();
+        startPokiGameplay();
+      }
+
+      async function continuePhase() {
+        if (isAnimating || !phaseComplete) return;
+        const shouldOfferAd = pokiGameplayStarted;
+        isAnimating = true;
+        render();
+        if (shouldOfferAd) await runPokiCommercialBreak();
+        phaseComplete = false;
+        phaseCompleteElement.hidden = true;
+        level += 1;
+        clearedThisLevel = 0;
+        gameOver = false;
+        gameOverElement.hidden = true;
+        preview = randomPreview();
+        seedBoard();
+        messageElement.textContent = `Fase ${level} iniciada.`;
+        isAnimating = false;
+        render();
+        if (!hasAvailableMove()) checkGameOver();
+        savePersistentGame();
+        startPokiGameplay();
+      }
+
+      function prepareTrainingStep() {
+        const step = TRAINING_STEPS[training.stepIndex];
+        const row = 4;
+        const targetColumn = 6;
+        const targetIndex = row * SIZE + targetColumn;
+        const sourceIndex = step.special === "lightning" ? row * SIZE : 6 * SIZE + 8;
+        board = Array(SIZE * SIZE).fill(null);
+        preview = [];
+        selected = sourceIndex;
+        clearedThisLevel = 0;
+        training.targetIndex = targetIndex;
+        training.moveComplete = false;
+
+        if (step.special === "lightning") {
+          for (let rowIndex = 0; rowIndex < SIZE; rowIndex += 1) {
+            if (rowIndex !== row && rowIndex !== row - 1 && rowIndex !== row + 1) {
+              board[rowIndex * SIZE + targetColumn] = createPiece(null, (rowIndex + 2) % COLORS.length);
+            }
+          }
+          [1, 8].forEach((column) => {
+            board[row * SIZE + column] = createPiece(null, (column + 3) % COLORS.length);
+          });
+        } else {
+          for (let rowIndex = row - 1; rowIndex <= row + 1; rowIndex += 1) {
+            for (let column = targetColumn - 1; column <= targetColumn + 1; column += 1) {
+              if (rowIndex === row && (column === targetColumn || column === targetColumn + 1)) continue;
+              board[rowIndex * SIZE + column] = createPiece(null, (rowIndex + column) % COLORS.length);
+            }
+          }
+        }
+
+        for (let column = 2; column <= 5; column += 1) {
+          board[row * SIZE + column] = createPiece(null, 0);
+        }
+        if (step.secondarySpecial === "bomb") {
+          board[row * SIZE + 5] = createPiece("bomb", 1);
+        }
+        board[sourceIndex] = createPiece(step.special, step.special === "bomb" ? 1 : 0);
+        messageElement.textContent = `Mova a esfera ${step.title.toLowerCase()} até o espaço pulsante.`;
+        render();
+      }
+
+      function startTraining() {
+        if (isAnimating || training !== null) return;
+        training = {
+          savedState: saveState(),
+          savedUndoStack: undoStack,
+          savedRedoStack: redoStack,
+          stepIndex: 0,
+          targetIndex: -1,
+          moveComplete: false
+        };
+        undoStack = [];
+        redoStack = [];
+        score = 0;
+        level = 1;
+        clearedThisLevel = 0;
+        consecutiveClears = 0;
+        gameOver = false;
+        phaseComplete = false;
+        gameOverElement.hidden = true;
+        phaseCompleteElement.hidden = true;
+        prepareTrainingStep();
+      }
+
+      function handleLogoTap() {
+        if (isAnimating || training !== null) return;
+
+        logoTapCount += 1;
+        if (logoTapTimer !== null) window.clearTimeout(logoTapTimer);
+        if (logoTapCount === 5) {
+          logoTapCount = 0;
+          logoTapTimer = null;
+          startTraining();
+          return;
+        }
+
+        logoTapTimer = window.setTimeout(() => {
+          logoTapCount = 0;
+          logoTapTimer = null;
+        }, 2500);
+      }
+
+      function exitTraining() {
+        if (isAnimating || training === null) return;
+        const savedTraining = training;
+        training = null;
+        undoStack = savedTraining.savedUndoStack;
+        redoStack = savedTraining.savedRedoStack;
+        restoreState(savedTraining.savedState);
+      }
+
+      function advanceTraining() {
+        if (isAnimating || training === null) return;
+        if (training.stepIndex >= TRAINING_STEPS.length) {
+          exitTraining();
+          return;
+        }
+        if (!training.moveComplete) return;
+        training.stepIndex += 1;
+        if (training.stepIndex < TRAINING_STEPS.length) {
+          prepareTrainingStep();
+        } else {
+          selected = null;
+          messageElement.textContent = "Treino concluído. Você praticou todas as bolinhas especiais.";
+          render();
+        }
+      }
+
+      async function animateMove(start, path, piece) {
+        const route = [start, ...path];
+        const boardRect = boardElement.getBoundingClientRect();
+        const points = route.map((index) => {
+          const rect = cells[index].getBoundingClientRect();
+          return {
+            x: rect.left - boardRect.left + rect.width / 2,
+            y: rect.top - boardRect.top + rect.height / 2,
+            size: Math.min(rect.width, rect.height)
+          };
+        });
+        const firstPoint = points[0];
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const ball = document.createElement("span");
+        ball.className = "ball travel-ball";
+        ball.style.width = `${firstPoint.size * 0.78}px`;
+        ball.style.left = `${firstPoint.x}px`;
+        ball.style.top = `${firstPoint.y}px`;
+        const appearance = pieceAppearance(piece);
+        ball.style.setProperty("--ball-color", appearance.color);
+        const mark = document.createElement("span");
+        mark.className = "ball-mark";
+        mark.textContent = appearance.mark;
+        ball.append(mark);
+        effectsElement.append(ball);
+
+        if (reducedMotion || points.length < 2) {
+          ball.remove();
+          return;
+        }
+
+        const keyframes = points.map((point, index) => ({
+          offset: index / (points.length - 1),
+          transform: `translate(-50%, -50%) translate(${point.x - firstPoint.x}px, ${point.y - firstPoint.y}px)`
+        }));
+        const duration = Math.min(850, Math.max(220, (points.length - 1) * 95));
+        const segmentDuration = duration / (points.length - 1);
+
+        points.slice(0, -1).forEach((point, index) => {
+          const spark = document.createElement("span");
+          const size = Math.max(3, point.size * 0.16);
+          spark.className = "trail-spark";
+          spark.style.width = `${size}px`;
+          spark.style.height = `${size}px`;
+          spark.style.left = `${point.x}px`;
+          spark.style.top = `${point.y}px`;
+          spark.style.setProperty("--ball-color", appearance.color);
+          effectsElement.append(spark);
+          const trail = spark.animate([
+            { opacity: 0, transform: "translate(-50%, -50%) scale(.12)" },
+            { opacity: .95, transform: "translate(-50%, -50%) scale(1)", offset: .3 },
+            { opacity: 0, transform: "translate(-50%, -50%) scale(.25)" }
+          ], { duration: 260, delay: Math.round((index + 1) * segmentDuration + 24), easing: "ease-out" });
+          trail.onfinish = () => spark.remove();
+          trail.oncancel = () => spark.remove();
+        });
+
+        const movement = ball.animate(keyframes, { duration, easing: "linear", fill: "forwards" });
+        await movement.finished;
+        ball.remove();
+      }
+
+      async function animateExplosion(indices, { victory = false } = {}) {
+        if (indices.length > 0) playExplosionSound();
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const burstDuration = victory ? 1100 : 420;
+        const sparkDuration = victory ? 900 : 380;
+        const animations = [];
+        const previewByCell = new Map(preview.map((ball) => [ball.index, ball.piece]));
+        indices.forEach((index) => {
+          const cell = cells[index];
+          const rect = cell.getBoundingClientRect();
+          const boardRect = boardElement.getBoundingClientRect();
+          const x = rect.left - boardRect.left + rect.width / 2;
+          const y = rect.top - boardRect.top + rect.height / 2;
+          const piece = board[index] === null ? previewByCell.get(index) : board[index];
+          const explosionDelay = victory
+            ? Math.floor(index / SIZE) * 55 + (index % SIZE) * 7
+            : 0;
+          const ball = cell.querySelector(".ball");
+          if (ball) {
+            ball.style.animationDelay = `${explosionDelay}ms`;
+            ball.style.animationDuration = `${burstDuration}ms`;
+            ball.classList.add("exploding");
+          }
+
+          const burst = document.createElement("span");
+          const burstSize = Math.min(rect.width, rect.height) * 1.15;
+          burst.className = "explosion-burst";
+          burst.style.width = `${burstSize}px`;
+          burst.style.height = `${burstSize}px`;
+          burst.style.left = `${x}px`;
+          burst.style.top = `${y}px`;
+          burst.style.setProperty("--ball-color", pieceAppearance(piece).color);
+          effectsElement.append(burst);
+          const burstAnimation = burst.animate([
+            { opacity: 0, transform: "translate(-50%, -50%) scale(.12) rotate(0deg)" },
+            { opacity: 1, transform: "translate(-50%, -50%) scale(1) rotate(75deg)", offset: .32 },
+            { opacity: 0, transform: "translate(-50%, -50%) scale(1.55) rotate(170deg)" }
+          ], { duration: burstDuration, delay: explosionDelay, easing: "ease-out" });
+          burstAnimation.onfinish = () => burst.remove();
+          burstAnimation.oncancel = () => burst.remove();
+          animations.push(burstAnimation.finished);
+
+          const particleSize = Math.max(4, rect.width * 0.16);
+          for (let particleIndex = 0; particleIndex < 6; particleIndex += 1) {
+            const angle = (Math.PI * 2 * particleIndex) / 6;
+            const distance = rect.width * (0.55 + (particleIndex % 2) * 0.22);
+            const spark = document.createElement("span");
+            spark.className = "explosion-spark";
+            spark.style.width = `${particleSize}px`;
+            spark.style.height = `${particleSize}px`;
+            spark.style.left = `${x}px`;
+            spark.style.top = `${y}px`;
+            effectsElement.append(spark);
+            const sparkAnimation = spark.animate([
+              { opacity: 1, transform: "translate(-50%, -50%) scale(1)" },
+              {
+                opacity: 0,
+                transform: `translate(-50%, -50%) translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(.15)`
+              }
+            ], { duration: sparkDuration, delay: explosionDelay, easing: "ease-out" });
+            sparkAnimation.onfinish = () => spark.remove();
+            sparkAnimation.oncancel = () => spark.remove();
+            animations.push(sparkAnimation.finished);
+          }
+        });
+
+        await Promise.all(animations);
+        indices.forEach((index) => {
+          const ball = cells[index].querySelector(".ball.exploding");
+          if (ball) {
+            ball.classList.remove("exploding");
+            ball.style.removeProperty("animation-delay");
+            ball.style.removeProperty("animation-duration");
+          }
+        });
+      }
+
+      function saveState() {
+        return {
+          board: board.map((piece) => piece === null ? null : { ...piece }),
+          preview: preview.map((ball) => ({ ...ball, piece: { ...ball.piece } })),
+          selected,
+          score,
+          level,
+          clearedThisLevel,
+          consecutiveClears,
+          gameOver,
+          phaseComplete,
+          message: messageElement.textContent
+        };
+      }
+
+      function restoreState(state) {
+        board = state.board.map((piece) => piece === null ? null : { ...piece });
+        preview = state.preview.map((ball) => ({ ...ball, piece: { ...ball.piece } }));
+        selected = state.selected;
+        score = state.score;
+        level = state.level;
+        clearedThisLevel = state.clearedThisLevel;
+        consecutiveClears = state.consecutiveClears;
+        gameOver = state.gameOver;
+        phaseComplete = state.phaseComplete;
+        messageElement.textContent = state.message;
+        gameOverElement.hidden = !gameOver;
+        phaseCompleteElement.hidden = !phaseComplete;
+        render();
+        savePersistentGame();
+      }
+
+      function isValidPiece(piece) {
+        return piece === null || (
+          piece !== null &&
+          typeof piece === "object" &&
+          (piece.special === null || Object.prototype.hasOwnProperty.call(SPECIALS, piece.special)) &&
+          (piece.special === "prism"
+            ? piece.color === null
+            : Number.isInteger(piece.color) && piece.color >= 0 && piece.color < COLORS.length) &&
+          typeof piece.triggeredInTurn === "boolean"
+        );
+      }
+
+      function isValidSavedGame(state) {
+        if (!state || typeof state !== "object") return false;
+        if (!Array.isArray(state.board) || state.board.length !== SIZE * SIZE) return false;
+        if (!state.board.every(isValidPiece)) return false;
+        if (!Array.isArray(state.preview) || state.preview.length > 3) return false;
+        const previewIndices = new Set();
+        for (const ball of state.preview) {
+          if (
+            !ball ||
+            !Number.isInteger(ball.index) ||
+            ball.index < 0 ||
+            ball.index >= state.board.length ||
+            state.board[ball.index] !== null ||
+            previewIndices.has(ball.index) ||
+            ball.piece === null ||
+            !isValidPiece(ball.piece)
+          ) return false;
+          previewIndices.add(ball.index);
+        }
+        return (
+          (state.selected === null ||
+            Number.isInteger(state.selected) &&
+            state.selected >= 0 &&
+            state.selected < state.board.length &&
+            state.board[state.selected] !== null) &&
+          Number.isFinite(state.score) &&
+          state.score >= 0 &&
+          Number.isInteger(state.level) &&
+          state.level >= 1 &&
+          Number.isInteger(state.clearedThisLevel) &&
+          state.clearedThisLevel >= 0 &&
+          state.clearedThisLevel <= state.level * 30 &&
+          Number.isInteger(state.consecutiveClears) &&
+          state.consecutiveClears >= 0 &&
+          typeof state.gameOver === "boolean" &&
+          typeof state.phaseComplete === "boolean" &&
+          !(state.gameOver && state.phaseComplete) &&
+          typeof state.message === "string"
+        );
+      }
+
+      function savePersistentGame() {
+        if (!saveStorageAvailable || training !== null || !Array.isArray(board)) return;
+        try {
+          window.localStorage.setItem(SAVE_KEY, JSON.stringify(saveState()));
+          saveStatusElement.textContent = "O progresso é salvo automaticamente neste dispositivo.";
+        } catch (error) {
+          saveStorageAvailable = false;
+          saveStatusElement.textContent = "O progresso não será salvo ao fechar o jogo.";
+          console.warn("LinesX progress could not be saved in this browser.", error);
+        }
+      }
+
+      function restorePersistentGame() {
+        try {
+          const serialized = window.localStorage.getItem(SAVE_KEY);
+          if (serialized === null) return false;
+          const savedGame = JSON.parse(serialized);
+          if (!isValidSavedGame(savedGame)) {
+            console.warn("Ignoring invalid LinesX progress data.");
+            return false;
+          }
+          undoStack = [];
+          redoStack = [];
+          restoreState(savedGame);
+          return true;
+        } catch (error) {
+          saveStorageAvailable = false;
+          saveStatusElement.textContent = "O progresso não será salvo ao fechar o jogo.";
+          console.warn("LinesX progress could not be restored in this browser.", error);
+          return false;
+        }
+      }
+
+      function undoMove() {
+        if (undoStack.length === 0) return;
+        redoStack.push(saveState());
+        restoreState(undoStack.pop());
+      }
+
+      function redoMove() {
+        if (redoStack.length === 0) return;
+        undoStack.push(saveState());
+        restoreState(redoStack.pop());
+      }
+
+      function findPath(start, destination) {
+        const queue = [start];
+        const previous = Array(board.length).fill(-1);
+        previous[start] = start;
+
+        for (let cursor = 0; cursor < queue.length; cursor += 1) {
+          const current = queue[cursor];
+          if (current === destination) break;
+          const row = Math.floor(current / SIZE);
+          const column = current % SIZE;
+
+          for (const [rowDelta, columnDelta] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nextRow = row + rowDelta;
+            const nextColumn = column + columnDelta;
+            if (nextRow < 0 || nextRow >= SIZE || nextColumn < 0 || nextColumn >= SIZE) continue;
+            const next = nextRow * SIZE + nextColumn;
+            if (previous[next] !== -1 || board[next] !== null) continue;
+            previous[next] = current;
+            queue.push(next);
+          }
+        }
+
+        if (previous[destination] === -1) return null;
+        const path = [];
+        for (let current = destination; current !== start; current = previous[current]) path.push(current);
+        return path.reverse();
+      }
+
+      function hasAvailableMove() {
+        const emptyCells = board
+          .map((piece, index) => piece === null ? index : -1)
+          .filter((index) => index !== -1);
+        if (emptyCells.length === 0) return false;
+
+        return board.some((piece, start) =>
+          piece !== null && emptyCells.some((destination) => findPath(start, destination) !== null)
+        );
+      }
+
+      function checkGameOver() {
+        if (phaseComplete) return false;
+        if (hasAvailableMove()) return false;
+
+        gameOver = true;
+        selected = null;
+        gameOverElement.hidden = false;
+        messageElement.textContent = "Fim de jogo. Não há jogadas possíveis. Comece uma nova partida para jogar novamente.";
+        stopPokiGameplay();
+        return true;
+      }
+
+      function getMatchedLines(index) {
+        const piece = board[index];
+        if (piece === null) return [];
+        const row = Math.floor(index / SIZE);
+        const column = index % SIZE;
+        const lines = [];
+
+        DIRECTIONS.forEach(([rowDelta, columnDelta], directionIndex) => {
+          const candidateColors = new Set();
+          if (!isMatchWildcard(piece)) {
+            candidateColors.add(piece.color);
+          } else {
+            for (const sign of [-1, 1]) {
+              let nextRow = row + rowDelta * sign;
+              let nextColumn = column + columnDelta * sign;
+              while (nextRow >= 0 && nextRow < SIZE && nextColumn >= 0 && nextColumn < SIZE) {
+                const nextPiece = board[nextRow * SIZE + nextColumn];
+                if (nextPiece === null) break;
+                if (!isMatchWildcard(nextPiece)) candidateColors.add(nextPiece.color);
+                nextRow += rowDelta * sign;
+                nextColumn += columnDelta * sign;
+              }
+            }
+          }
+
+          candidateColors.forEach((color) => {
+            const line = [index];
+            for (const sign of [-1, 1]) {
+              let nextRow = row + rowDelta * sign;
+              let nextColumn = column + columnDelta * sign;
+              while (nextRow >= 0 && nextRow < SIZE && nextColumn >= 0 && nextColumn < SIZE) {
+                const nextPiece = board[nextRow * SIZE + nextColumn];
+                if (
+                  nextPiece === null ||
+                  (!isMatchWildcard(nextPiece) && nextPiece.color !== color)
+                ) break;
+                line.push(nextRow * SIZE + nextColumn);
+                nextRow += rowDelta * sign;
+                nextColumn += columnDelta * sign;
+              }
+            }
+            if (line.length >= LINE_LENGTH) {
+              const cellsInLine = [...new Set(line)].sort((a, b) => a - b);
+              lines.push({ key: `${directionIndex}:${cellsInLine.join(",")}`, cells: cellsInLine });
+            }
+          });
+        });
+
+        return lines;
+      }
+
+      function collectMatches(indices) {
+        const linesByKey = new Map();
+        indices.forEach((index) => {
+          getMatchedLines(index).forEach((line) => linesByKey.set(line.key, line));
+        });
+        const lines = [...linesByKey.values()];
+        const matched = new Set();
+        let maxLineLength = 0;
+        lines.forEach((line) => {
+          line.cells.forEach((cellIndex) => matched.add(cellIndex));
+          maxLineLength = Math.max(maxLineLength, line.cells.length);
+        });
+        return { cells: matched, lines, maxLineLength };
+      }
+
+      function expandSpecialEffects(matches, preferredSpecialIndex = null) {
+        const affected = new Set(matches.cells);
+        let meterBonus = 0;
+        let scoreBonus = 0;
+        const matchedSpecials = [...matches.cells].filter((index) => {
+          const piece = board[index];
+          return piece !== null && piece.special !== null && piece.special !== "prism" && !piece.triggeredInTurn;
+        });
+        const index = matchedSpecials.includes(preferredSpecialIndex)
+          ? preferredSpecialIndex
+          : matchedSpecials[0];
+        if (index === undefined) return { cells: affected, meterBonus, scoreBonus };
+
+        const piece = board[index];
+        piece.triggeredInTurn = true;
+        const row = Math.floor(index / SIZE);
+        const column = index % SIZE;
+        const hitCells = [];
+
+        if (piece.special === "lightning") {
+          for (let offset = 0; offset < SIZE; offset += 1) {
+            hitCells.push(row * SIZE + offset, offset * SIZE + column);
+          }
+          scoreBonus += 50 * level;
+        } else if (piece.special === "bomb") {
+          for (let rowOffset = -1; rowOffset <= 1; rowOffset += 1) {
+            for (let columnOffset = -1; columnOffset <= 1; columnOffset += 1) {
+              const hitRow = row + rowOffset;
+              const hitColumn = column + columnOffset;
+              if (hitRow >= 0 && hitRow < SIZE && hitColumn >= 0 && hitColumn < SIZE) {
+                hitCells.push(hitRow * SIZE + hitColumn);
+              }
+            }
+          }
+          scoreBonus += 30 * level;
+        } else if (piece.special === "boost") {
+          meterBonus += 10;
+          scoreBonus += 75 * level;
+        }
+
+        hitCells.forEach((hitIndex) => {
+          if (board[hitIndex] !== null) affected.add(hitIndex);
+        });
+
+        return { cells: affected, meterBonus, scoreBonus };
+      }
+
+      function clearMatches(matched, meterBonus, scoreBonus) {
+        if (matched.size === 0) return { removed: 0, meterSegments: 0, leveledUp: false };
+
+        matched.forEach((index) => { board[index] = null; });
+        const target = level * 30;
+        const previousProgress = clearedThisLevel;
+        const nextProgress = clearedThisLevel + matched.size + meterBonus;
+        const meterSegments = [Math.ceil(target / 3), Math.ceil((target * 2) / 3)]
+          .filter((threshold) => previousProgress < threshold && nextProgress >= threshold)
+          .length;
+        score += matched.size * 10 * level + scoreBonus;
+        clearedThisLevel = nextProgress;
+        let leveledUp = false;
+        let levelClearCells = [];
+
+        if (clearedThisLevel >= target) {
+          const emptyCells = board.filter((cell) => cell === null).length;
+          score += emptyCells * 10 * level;
+          levelClearCells = board
+            .map((piece, index) => piece === null ? -1 : index)
+            .filter((index) => index !== -1);
+          clearedThisLevel = target;
+          leveledUp = true;
+          messageElement.textContent = `Parabéns! Você finalizou a fase ${level}.`;
+        } else {
+          messageElement.textContent = `${matched.size} esferas removidas!`;
+        }
+
+        return { removed: matched.size, meterSegments, leveledUp, levelClearCells };
+      }
+
+      async function resolveMatches(matches, { playerMove = false, streak = 0, preferredSpecialIndex = null } = {}) {
+        if (matches.cells.size === 0) return 0;
+        const effects = expandSpecialEffects(matches, preferredSpecialIndex);
+        const sourcePieces = new Map([...effects.cells].map((index) => [
+          index,
+          board[index] === null ? null : { ...board[index] }
+        ]));
+        await animateExplosion([...effects.cells]);
+        const result = clearMatches(effects.cells, effects.meterBonus, effects.scoreBonus);
+        if (result.leveledUp) {
+          const victoryCells = [...new Set([
+            ...result.levelClearCells,
+            ...preview.map((ball) => ball.index)
+          ])];
+          await animateExplosion(victoryCells, { victory: true });
+          victoryCells.forEach((index) => { board[index] = null; });
+          preview = [];
+          phaseComplete = true;
+          gameOver = false;
+          gameOverElement.hidden = true;
+          phaseCompleteMessageElement.textContent = `Você finalizou a fase ${level}.`;
+          phaseCompleteElement.hidden = false;
+          stopPokiGameplay();
+        }
+        const rewards = [];
+
+        if (!result.leveledUp) {
+          if (matches.maxLineLength >= 7) rewards.push("prism");
+          else if (matches.maxLineLength >= 6) rewards.push("lightning");
+          if (matches.lines.length >= 2) rewards.push("bomb");
+          if (playerMove && streak === 2) rewards.push("boost");
+          for (let index = 0; index < result.meterSegments; index += 1) rewards.push("prism");
+        }
+
+        const previewCells = new Set(preview.map((ball) => ball.index));
+        const rewardCells = [...effects.cells]
+          .filter((index) => !previewCells.has(index))
+          .sort((a, b) => a - b);
+        const createdRewards = [];
+        rewards.forEach((special, rewardIndex) => {
+          const cellIndex = rewardCells[rewardIndex];
+          if (cellIndex === undefined) return;
+          const sourceColor = sourcePieces.get(cellIndex)?.color;
+          board[cellIndex] = createPiece(special, sourceColor);
+          createdRewards.push({ index: cellIndex, special });
+        });
+
+        if (!result.leveledUp) {
+          const labels = createdRewards.length > 0
+            ? ` Especial recebida: ${createdRewards.map(({ special }) => SPECIALS[special].name).join(", ")}.`
+            : "";
+          messageElement.textContent = `${result.removed} esferas removidas!${labels}`;
+        }
+        render();
+        const chainedMatches = collectMatches(createdRewards.map(({ index }) => index));
+        const chainedRemoved = chainedMatches.cells.size > 0
+          ? await resolveMatches(chainedMatches)
+          : 0;
+        return result.removed + chainedRemoved;
+      }
+
+      async function spawnPreview() {
+        const spawned = preview;
+        preview = [];
+        spawned.forEach(({ index, piece }) => {
+          board[index] = { ...piece, triggeredInTurn: false };
+        });
+
+        render();
+        const matched = collectMatches(spawned.map((ball) => ball.index));
+        if (matched.cells.size > 0) {
+          messageElement.textContent = "Explosão! As esferas alinhadas foram removidas.";
+        }
+        const cleared = await resolveMatches(matched);
+        if (phaseComplete || checkGameOver()) return cleared;
+        preview = randomPreview();
+        return cleared;
+      }
+
+      async function handleCellClick(index) {
+        if (gameOver || phaseComplete || isAnimating) return;
+        if (training !== null) {
+          if (training.moveComplete || training.stepIndex >= TRAINING_STEPS.length) return;
+          if (index !== training.targetIndex) {
+            messageElement.textContent = "Toque no espaço pulsante para fazer a jogada do treino.";
+            return;
+          }
+        }
+        startPokiGameplay();
+        startAmbientMusic();
+
+        if (board[index] !== null) {
+          selected = selected === index ? null : index;
+          messageElement.textContent = selected === null
+            ? "Seleção cancelada."
+            : "Agora escolha um espaço vazio para mover a esfera.";
+          render();
+          return;
+        }
+
+        if (selected === null) {
+          messageElement.textContent = "Primeiro selecione uma esfera.";
+          return;
+        }
+
+        const path = findPath(selected, index);
+        if (path === null) {
+          messageElement.textContent = "Não há caminho livre até esse espaço.";
+          return;
+        }
+
+        const movingPiece = { ...board[selected] };
+        const previousState = saveState();
+        previousState.selected = null;
+        if (training === null) {
+          undoStack.push(previousState);
+          redoStack = [];
+        }
+        movingFrom = selected;
+        selected = null;
+        isAnimating = true;
+        messageElement.textContent = "A esfera está se movendo...";
+        render();
+        await animateMove(movingFrom, path, movingPiece);
+        board[index] = movingPiece;
+        board[movingFrom] = null;
+        relocatePreview(index, movingFrom);
+        movingFrom = null;
+        render();
+        const matched = collectMatches([index]);
+        if (matched.cells.size > 0) {
+          messageElement.textContent = "Explosão! As esferas alinhadas foram removidas.";
+          if (training !== null) {
+            await resolveMatches(matched, { preferredSpecialIndex: index });
+            training.moveComplete = true;
+            messageElement.textContent = TRAINING_STEPS[training.stepIndex].result;
+          } else {
+            consecutiveClears += 1;
+            await resolveMatches(matched, {
+              playerMove: true,
+              streak: consecutiveClears,
+              preferredSpecialIndex: index
+            });
+          }
+        } else if (training === null) {
+          consecutiveClears = 0;
+          const spawnedMatches = await spawnPreview();
+          if (!gameOver && !phaseComplete && spawnedMatches === 0) messageElement.textContent = "Três novas esferas chegaram. Sua vez!";
+        } else {
+          messageElement.textContent = "Essa jogada não formou a linha esperada. A etapa foi reiniciada.";
+          prepareTrainingStep();
+        }
+        if (training === null && !gameOver && !phaseComplete) checkGameOver();
+        isAnimating = false;
+        render();
+        savePersistentGame();
+      }
+
+      for (let index = 0; index < SIZE * SIZE; index += 1) {
+        const cell = document.createElement("button");
+        cell.className = "cell";
+        cell.type = "button";
+        cell.addEventListener("click", () => { void handleCellClick(index); });
+        boardElement.append(cell);
+      }
+      cells = Array.from(boardElement.querySelectorAll(".cell"));
+
+      document.querySelector("#restart").addEventListener("click", () => { void restartGame(); });
+      document.querySelector("#play-again").addEventListener("click", () => { void restartGame(); });
+      continuePhaseButton.addEventListener("click", continuePhase);
+      brandEasterEggButton.addEventListener("click", handleLogoTap);
+      tutorialNextButton.addEventListener("click", advanceTraining);
+      tutorialExitButton.addEventListener("click", exitTraining);
+      undoButton.addEventListener("click", () => {
+        if (!isAnimating) undoMove();
+      });
+      redoButton.addEventListener("click", () => {
+        if (!isAnimating) redoMove();
+      });
+      soundToggleButton.addEventListener("click", toggleSound);
+      if (!restorePersistentGame()) newGame();
+      void initializePokiSdk();
+    })();
+
+    window.addEventListener("keydown", (event) => {
+      if (["ArrowDown", "ArrowUp", " "].includes(event.key)) event.preventDefault();
+    });
+    window.addEventListener("wheel", (event) => event.preventDefault(), { passive: false });
+
+    if (
+      "serviceWorker" in navigator &&
+      !window.PokiSDK &&
+      window.isSecureContext &&
+      location.protocol !== "file:"
+    ) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch((error) => console.error("Falha ao registrar o modo offline do LinesX.", error));
+      });
+    }
+  </script>
+</body>
+</html>
