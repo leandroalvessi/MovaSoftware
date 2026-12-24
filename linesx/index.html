@@ -2023,6 +2023,7 @@
         let sfxGain = null;
         let whiteNoiseBuffer = null;
         let softNoiseBuffer = null;
+        let silentUnlockBuffer = null;
         let schedulerTimer = null;
         let nextStepTime = 0;
         let currentStep = 0;
@@ -2090,6 +2091,20 @@
           }
           whiteNoiseBuffer = white;
           softNoiseBuffer = soft;
+          silentUnlockBuffer = audioCtx.createBuffer(1, 1, audioCtx.sampleRate);
+        }
+
+        function triggerIosUnlockPulse() {
+          if (ctx === null || silentUnlockBuffer === null) return;
+          try {
+            const pulse = ctx.createBufferSource();
+            pulse.buffer = silentUnlockBuffer;
+            pulse.connect(ctx.destination);
+            pulse.onended = () => { pulse.disconnect(); };
+            pulse.start(0);
+          } catch (error) {
+            // Ignore unlock pulse failures on restricted contexts
+          }
         }
 
         function ensureContext() {
@@ -2111,7 +2126,7 @@
             masterGain.connect(compressor);
 
             musicGain = ctx.createGain();
-            musicGain.gain.value = 0;
+            musicGain.gain.value = prefs.musicEnabled ? prefs.musicVolume * 0.56 : 0;
             musicGain.connect(masterGain);
 
             // Single shared subtle dotted-8th stereo-warm delay for melody & bells
@@ -2139,11 +2154,24 @@
             sfxGain.connect(masterGain);
 
             createNoiseBuffers(ctx);
+            if (typeof ctx.addEventListener === "function") {
+              ctx.addEventListener("statechange", () => {
+                if (ctx && ctx.state === "running") {
+                  applyGains(true);
+                  syncMusicLoop();
+                } else {
+                  syncMusicLoop();
+                }
+              });
+            }
           }
 
           if (ctx.state !== "running") {
-            ctx.resume().catch(() => {});
-            applyGains(true);
+            triggerIosUnlockPulse();
+            ctx.resume().then(() => {
+              applyGains(true);
+              syncMusicLoop();
+            }).catch(() => {});
           } else if (justCreated) {
             applyGains(true);
           }
@@ -2404,7 +2432,7 @@
         }
 
         function runScheduler() {
-          if (ctx === null || !isMusicAudible()) return;
+          if (ctx === null || ctx.state !== "running" || !isMusicAudible()) return;
           const now = ctx.currentTime;
           if (nextStepTime < now - 0.25) {
             nextStepTime = now + 0.04;
@@ -2418,9 +2446,9 @@
 
         function syncMusicLoop() {
           if (ctx === null) return;
-          if (isMusicAudible()) {
+          if (ctx.state === "running" && isMusicAudible()) {
             if (schedulerTimer === null) {
-              nextStepTime = ctx.currentTime + 0.06;
+              nextStepTime = ctx.currentTime + 0.04;
               runScheduler();
               schedulerTimer = window.setInterval(runScheduler, SCHEDULER_INTERVAL_MS);
             }
@@ -4815,12 +4843,14 @@
         }
       });
 
-      // Unlock Web Audio cleanly on first user gesture (PC & mobile Safari/Chrome/Capacitor)
+      // Unlock Web Audio cleanly on first user gesture (PC & iOS Safari/Chrome/Capacitor)
       const unlockOnFirstGesture = () => {
         audioEngine.unlock();
       };
       window.addEventListener("pointerdown", unlockOnFirstGesture, { passive: true, capture: true });
       window.addEventListener("touchstart", unlockOnFirstGesture, { passive: true, capture: true });
+      window.addEventListener("touchend", unlockOnFirstGesture, { passive: true, capture: true });
+      window.addEventListener("click", unlockOnFirstGesture, { passive: true, capture: true });
       window.addEventListener("keydown", unlockOnFirstGesture, { passive: true, capture: true });
 
       syncAudioUi();
