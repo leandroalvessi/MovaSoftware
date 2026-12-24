@@ -866,6 +866,118 @@
       filter: drop-shadow(0 0 6px #57e7ff);
     }
 
+    /* Special ball bespoke explosion effects */
+    .fx-el {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .fx-prism-ring {
+      border-radius: 50%;
+      background: conic-gradient(#ff5c7a, #ffd166, #72f0b3, #4dd9ff, #ad8cff, #ff8ac8, #ff5c7a);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 5px), #000 100%);
+      mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 5px), #000 100%);
+      filter: drop-shadow(0 0 10px #fff) drop-shadow(0 0 18px #c48dff);
+      mix-blend-mode: screen;
+    }
+
+    .fx-prism-core {
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 22%, #ffe9ff 44%, #c48dff88 68%, transparent 82%);
+      filter: drop-shadow(0 0 12px #fff);
+      mix-blend-mode: screen;
+    }
+
+    .fx-prism-star {
+      display: grid;
+      place-items: center;
+      color: var(--fx-color, #fff);
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 6px #fff, 0 0 12px var(--fx-color, #fff);
+      mix-blend-mode: screen;
+    }
+
+    .fx-bomb-flash {
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 14%, #fff29a 28%, #ff9b2e 48%, #ff3b3b99 68%, transparent 82%);
+      filter: drop-shadow(0 0 14px #ff6e24) drop-shadow(0 0 24px #ff2e4d);
+      mix-blend-mode: screen;
+    }
+
+    .fx-bomb-ring {
+      border: 4px solid #ffb84d;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #ff5c2b, inset 0 0 14px #ffae3b;
+      mix-blend-mode: screen;
+    }
+
+    .fx-bomb-ember {
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe0 0 22%, #ffbe3b 48%, #ff4524 76%, transparent 92%);
+      filter: drop-shadow(0 0 6px #ff6e24);
+      mix-blend-mode: screen;
+    }
+
+    .fx-boost-ring {
+      border: 3px solid #ffe478;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #ffb72b, inset 0 0 12px #fff2a6;
+      mix-blend-mode: screen;
+    }
+
+    .fx-boost-chevron {
+      display: grid;
+      place-items: center;
+      color: #fff4b0;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 0 6px #fff, 0 0 14px #ffb51c, 0 0 22px #ff8c00;
+      mix-blend-mode: screen;
+    }
+
+    .fx-boost-pillar {
+      border-radius: 99px;
+      background: linear-gradient(180deg, transparent 0%, #ffe98a88 28%, #fffbe0ee 56%, #ffae2266 84%, transparent 100%);
+      filter: drop-shadow(0 0 10px #ffc53d);
+      mix-blend-mode: screen;
+    }
+
+    .fx-lightning-beam-h {
+      border-radius: 99px;
+      background: linear-gradient(180deg, transparent 0%, #57e7ffaa 26%, #ffffff 50%, #57e7ffaa 74%, transparent 100%);
+      box-shadow: 0 0 18px #57e7ff, 0 0 32px #7c9bff;
+      mix-blend-mode: screen;
+    }
+
+    .fx-lightning-beam-v {
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent 0%, #57e7ffaa 26%, #ffffff 50%, #57e7ffaa 74%, transparent 100%);
+      box-shadow: 0 0 18px #57e7ff, 0 0 32px #7c9bff;
+      mix-blend-mode: screen;
+    }
+
+    .fx-lightning-svg {
+      overflow: visible;
+      filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 12px #57e7ff);
+      mix-blend-mode: screen;
+    }
+
+    .fx-lightning-core {
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0 30%, #a5f6ff 56%, #57e7ff66 75%, transparent 90%);
+      filter: drop-shadow(0 0 14px #57e7ff);
+      mix-blend-mode: screen;
+    }
+
+    .fx-chain-ring {
+      border: 3px solid #d2baff;
+      border-radius: 50%;
+      box-shadow: 0 0 18px #a57bff, 0 0 30px #57e7ff;
+      mix-blend-mode: screen;
+    }
+
     .ball.special-lightning { box-shadow: inset 0 0 0 2px #dff8ff88, 0 0 14px #57e7ff88; }
     .ball.special-bomb { box-shadow: inset 0 0 0 2px #fff8, 0 0 14px #ff718b77; }
     .ball.special-prism { box-shadow: inset 0 0 0 3px #fff8, 0 0 15px #b18bff99; }
@@ -1621,12 +1733,12 @@
 
       const SIZE = 9;
       const LINE_LENGTH = 5;
-      const BOMB_UNLOCK_LEVEL = 3;
-      const SPECIAL_SPAWN_CHANCES = {
-        lightning: 0.025,
-        bomb: 0.035
-      };
-      const MAX_RANDOM_SPECIALS_ON_BOARD = 3;
+      const SPECIAL_REWARD_TIERS = [
+        { minMatched: 9, special: "lightning" },
+        { minMatched: 8, special: "boost" },
+        { minMatched: 7, special: "bomb" },
+        { minMatched: 6, special: "prism" }
+      ];
       const SAVE_KEY = "linesx-poki-progress-v1";
       const AUDIO_PREFS_KEY = "linesx-audio-prefs-v1";
       const pokiSdk = window.PokiSDK;
@@ -1722,18 +1834,8 @@
           layout: "line-only",
           title: "Prismática (Arco-íris ✦)",
           instruction: "A prismática é um coringa puro: substitui qualquer cor para formar linhas de 5 ou mais. Toque no espaço pulsante para completar a linha.",
-          meta: "Como obter: linha de 7+ esferas ou metade (50%) da barra de progresso.",
+          meta: "Como obter: explodir 6 esferas em uma combinação.",
           result: "A prismática completou a linha como coringa, sem explosão de área ou bônus extra. As peças próximas permaneceram no tabuleiro."
-        },
-        {
-          special: "lightning",
-          source: { row: 4, col: 0 },
-          target: { row: 4, col: 6 },
-          layout: "lightning",
-          title: "Raio (ϟ)",
-          instruction: "O raio também funciona como coringa. Ao formar uma linha de 5+, ele limpa a linha e a coluna inteiras dele. Toque no espaço pulsante.",
-          meta: "Bônus: +50 × fase pontos. Como obter: linha de 6 esferas ou surgimento raro.",
-          result: "O raio completou a linha, limpou toda a linha e a coluna dele e deu +50 pontos nesta fase (50 × fase), além das esferas removidas."
         },
         {
           special: "bomb",
@@ -1742,7 +1844,7 @@
           layout: "bomb",
           title: "Bomba (✹)",
           instruction: "A bomba atua como coringa. Ao completar uma linha de 5+, ela explode a área 3×3 ao redor dela. Toque no espaço pulsante.",
-          meta: "Bônus: +30 × fase pontos. Como obter: cruzar 2+ linhas ou surgimento raro a partir da fase 3.",
+          meta: "Bônus: +30 × fase pontos. Como obter: explodir 7 esferas em uma combinação.",
           result: "A bomba explodiu a área 3×3 ao redor dela, além da linha formada, e deu +30 pontos nesta fase (30 × fase)."
         },
         {
@@ -1752,8 +1854,18 @@
           layout: "line-only",
           title: "Impulso (⬟)",
           instruction: "O impulso também é coringa e acelera seu progresso na fase. Complete a linha tocando no espaço pulsante.",
-          meta: "Bônus: +75 × fase pontos e +10 de progresso. Como obter: 2 jogadas seguidas com explosão.",
+          meta: "Bônus: +75 × fase pontos e +10 de progresso. Como obter: explodir 8 esferas em uma combinação.",
           result: "O impulso deu +75 pontos nesta fase (75 × fase) e +10 na barra de progresso (5 da linha + 10 = 15/30), sem explosão de área extra."
+        },
+        {
+          special: "lightning",
+          source: { row: 4, col: 0 },
+          target: { row: 4, col: 6 },
+          layout: "lightning",
+          title: "Raio (ϟ)",
+          instruction: "O raio é a especial mais poderosa: funciona como coringa e limpa a linha e a coluna inteiras dele. Toque no espaço pulsante.",
+          meta: "Bônus: +100 × fase pontos. Como obter: explodir 9 ou mais esferas (ex.: linha de 9 ou cruzamento de 2+ linhas).",
+          result: "O raio completou a linha, limpou toda a linha e a coluna dele e deu +100 pontos nesta fase (100 × fase), além das esferas removidas."
         },
         {
           special: "lightning",
@@ -1764,8 +1876,8 @@
           layout: "lightning-chain",
           title: "Reação em cadeia: Raio + Bomba",
           instruction: "Quando uma explosão atinge outra especial, ela dispara o próprio efeito em cadeia (1 vez por peça). Mova o raio para o espaço pulsante.",
-          meta: "Bônus combinado: +50 × fase (raio) + 30 × fase (bomba). Cada esfera conta apenas uma vez.",
-          result: "O raio limpou sua linha e coluna e ativou a bomba, que explodiu o 3×3 ao redor dela (+80 pontos de bônus nesta fase). As peças fora das duas áreas ficaram intactas!"
+          meta: "Bônus combinado: +100 × fase (raio) + 30 × fase (bomba). Cada esfera conta apenas uma vez.",
+          result: "O raio limpou sua linha e coluna e ativou a bomba, que explodiu o 3×3 ao redor dela (+130 pontos de bônus nesta fase). As peças fora das duas áreas ficaram intactas!"
         },
         {
           special: "prism",
@@ -3079,30 +3191,9 @@
         return piece.special !== null;
       }
 
-      function countSpecials(targetBoard = board, previewItems = []) {
-        let count = 0;
-        if (Array.isArray(targetBoard)) {
-          for (const piece of targetBoard) {
-            if (piece !== null && piece.special !== null) count += 1;
-          }
-        }
-        for (const item of previewItems) {
-          if (item.piece !== null && item.piece.special !== null) count += 1;
-        }
-        return count;
-      }
-
-      function randomPiece(existingSpecials = countSpecials(board, preview)) {
-        if (existingSpecials >= MAX_RANDOM_SPECIALS_ON_BOARD) return createPiece();
-        const roll = Math.random();
-        if (roll < SPECIAL_SPAWN_CHANCES.lightning) return createPiece("lightning");
-        if (
-          level >= BOMB_UNLOCK_LEVEL &&
-          roll < SPECIAL_SPAWN_CHANCES.lightning + SPECIAL_SPAWN_CHANCES.bomb
-        ) {
-          return createPiece("bomb");
-        }
-        return createPiece();
+      function getSpecialRewardForMatch(matchedCount) {
+        const tier = SPECIAL_REWARD_TIERS.find(({ minMatched }) => matchedCount >= minMatched);
+        return tier ? tier.special : null;
       }
 
       function pieceAppearance(piece) {
@@ -3135,11 +3226,10 @@
         });
 
         const upcoming = [];
-        let specialsCount = countSpecials(board);
         const count = Math.min(3, empty.length);
 
         for (let slot = 0; slot < count; slot += 1) {
-          const candidatePiece = randomPiece(specialsCount);
+          const candidatePiece = createPiece();
           const shuffledCells = shuffleArray(empty);
           let chosenIndex = -1;
           let chosenPiece = candidatePiece;
@@ -3171,7 +3261,6 @@
 
           empty.splice(empty.indexOf(chosenIndex), 1);
           upcoming.push({ index: chosenIndex, piece: chosenPiece });
-          if (chosenPiece.special !== null) specialsCount += 1;
         }
         return upcoming;
       }
@@ -3210,7 +3299,7 @@
         const showFeedback = !completed && !training.moveComplete && Boolean(training.feedback);
         tutorialInstructionElement.classList.toggle("feedback", showFeedback);
         tutorialInstructionElement.textContent = completed
-          ? "Resumo: Prismática ✦ (7+ ou 50% da barra), Raio ϟ (6 ou raro), Bomba ✹ (2+ linhas ou raro fase 3+) e Impulso ⬟ (2 seguidas). Todas são coringas e explosões que atingem outra especial geram reação em cadeia (1 vez por peça)."
+          ? "Resumo por tamanho da explosão: 6 esferas = Prismática ✦, 7 = Bomba ✹, 8 = Impulso ⬟ e 9+ (ou cruzamento de 2+ linhas) = Raio ϟ. Todas são coringas e explosões que atingem outra especial geram reação em cadeia (1 vez por peça)."
           : training.moveComplete
             ? step.result
             : showFeedback
@@ -3573,7 +3662,283 @@
         ball.remove();
       }
 
-      async function animateExplosion(indices, { victory = false, soundMeta = null } = {}) {
+      function spawnTrackedEffect(element, keyframes, options, animations) {
+        effectsElement.append(element);
+        const anim = element.animate(keyframes, options);
+        anim.onfinish = () => element.remove();
+        anim.oncancel = () => element.remove();
+        animations.push(anim.finished);
+        return anim;
+      }
+
+      function spawnPrismEffect(x, y, cellSize, delayMs, animations) {
+        const ring = document.createElement("span");
+        ring.className = "fx-el fx-prism-ring";
+        ring.style.width = `${cellSize * 1.15}px`;
+        ring.style.height = `${cellSize * 1.15}px`;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        spawnTrackedEffect(ring, [
+          { opacity: 0, transform: "translate(-50%, -50%) scale(.22) rotate(0deg)" },
+          { opacity: 1, transform: "translate(-50%, -50%) scale(1.45) rotate(85deg)", offset: 0.35 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(2.7) rotate(195deg)" }
+        ], { duration: 480, delay: delayMs, easing: "cubic-bezier(.16, .84, .34, 1)" }, animations);
+
+        const core = document.createElement("span");
+        core.className = "fx-el fx-prism-core";
+        core.style.width = `${cellSize * 1.3}px`;
+        core.style.height = `${cellSize * 1.3}px`;
+        core.style.left = `${x}px`;
+        core.style.top = `${y}px`;
+        spawnTrackedEffect(core, [
+          { opacity: 0, transform: "translate(-50%, -50%) scale(.15)" },
+          { opacity: 1, transform: "translate(-50%, -50%) scale(1.25)", offset: 0.3 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(1.75)" }
+        ], { duration: 360, delay: delayMs, easing: "ease-out" }, animations);
+
+        const starColors = COLORS.map((item) => item.color);
+        for (let idx = 0; idx < 10; idx += 1) {
+          const angle = (Math.PI * 2 * idx) / 10 + (idx % 2) * 0.14;
+          const dist = cellSize * (1.05 + (idx % 3) * 0.36);
+          const star = document.createElement("span");
+          star.className = "fx-el fx-prism-star";
+          star.textContent = idx % 2 === 0 ? "✦" : "✧";
+          star.style.fontSize = `${Math.max(10, cellSize * (idx % 2 === 0 ? 0.36 : 0.28))}px`;
+          star.style.left = `${x}px`;
+          star.style.top = `${y}px`;
+          star.style.setProperty("--fx-color", starColors[idx % starColors.length]);
+          spawnTrackedEffect(star, [
+            { opacity: 0, transform: "translate(-50%, -50%) scale(.2) rotate(0deg)" },
+            { opacity: 1, transform: `translate(-50%, -50%) translate(${Math.cos(angle) * dist * 0.45}px, ${Math.sin(angle) * dist * 0.45}px) scale(1.15) rotate(75deg)`, offset: 0.35 },
+            { opacity: 0, transform: `translate(-50%, -50%) translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(.25) rotate(180deg)` }
+          ], { duration: 460, delay: delayMs + (idx % 3) * 20, easing: "ease-out" }, animations);
+        }
+      }
+
+      function spawnBombEffect(x, y, cellSize, delayMs, animations) {
+        const blastSpan = cellSize * 3.15;
+
+        const flash = document.createElement("span");
+        flash.className = "fx-el fx-bomb-flash";
+        flash.style.width = `${blastSpan}px`;
+        flash.style.height = `${blastSpan}px`;
+        flash.style.left = `${x}px`;
+        flash.style.top = `${y}px`;
+        spawnTrackedEffect(flash, [
+          { opacity: 0, transform: "translate(-50%, -50%) scale(.18)" },
+          { opacity: 0.98, transform: "translate(-50%, -50%) scale(1.02)", offset: 0.24 },
+          { opacity: 0.65, transform: "translate(-50%, -50%) scale(1.15)", offset: 0.52 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(1.3)" }
+        ], { duration: 440, delay: delayMs, easing: "ease-out" }, animations);
+
+        const ring = document.createElement("span");
+        ring.className = "fx-el fx-bomb-ring";
+        ring.style.width = `${blastSpan}px`;
+        ring.style.height = `${blastSpan}px`;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        spawnTrackedEffect(ring, [
+          { opacity: 0.95, transform: "translate(-50%, -50%) scale(.22)" },
+          { opacity: 0.85, transform: "translate(-50%, -50%) scale(.95)", offset: 0.48 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(1.22)" }
+        ], { duration: 460, delay: delayMs, easing: "cubic-bezier(.15, .85, .35, 1)" }, animations);
+
+        for (let idx = 0; idx < 12; idx += 1) {
+          const angle = (Math.PI * 2 * idx) / 12 + (idx % 2) * 0.12;
+          const dist = cellSize * (1.2 + (idx % 3) * 0.34);
+          const emberSize = Math.max(5, cellSize * (idx % 2 === 0 ? 0.22 : 0.15));
+          const ember = document.createElement("span");
+          ember.className = "fx-el fx-bomb-ember";
+          ember.style.width = `${emberSize}px`;
+          ember.style.height = `${emberSize}px`;
+          ember.style.left = `${x}px`;
+          ember.style.top = `${y}px`;
+          spawnTrackedEffect(ember, [
+            { opacity: 1, transform: "translate(-50%, -50%) scale(1.15)" },
+            { opacity: 0.9, transform: `translate(-50%, -50%) translate(${Math.cos(angle) * dist * 0.65}px, ${Math.sin(angle) * dist * 0.65}px) scale(.9)`, offset: 0.45 },
+            { opacity: 0, transform: `translate(-50%, -50%) translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) scale(.18)` }
+          ], { duration: 440, delay: delayMs + (idx % 2) * 18, easing: "cubic-bezier(.18, .82, .32, 1)" }, animations);
+        }
+
+        // Crisp damped micro-shake on the board for tactile bomb punch
+        const shake = boardElement.animate([
+          { transform: "translate3d(0, 0, 0)" },
+          { transform: "translate3d(-3px, 2px, 0)" },
+          { transform: "translate3d(3px, -2px, 0)" },
+          { transform: "translate3d(-2px, -1px, 0)" },
+          { transform: "translate3d(2px, 1px, 0)" },
+          { transform: "translate3d(0, 0, 0)" }
+        ], { duration: 240, delay: delayMs, easing: "ease-out" });
+        animations.push(shake.finished);
+      }
+
+      function spawnBoostEffect(x, y, cellSize, delayMs, animations) {
+        const pillar = document.createElement("span");
+        pillar.className = "fx-el fx-boost-pillar";
+        pillar.style.width = `${cellSize * 0.72}px`;
+        pillar.style.height = `${cellSize * 2.5}px`;
+        pillar.style.left = `${x}px`;
+        pillar.style.top = `${y}px`;
+        spawnTrackedEffect(pillar, [
+          { opacity: 0, transform: "translate(-50%, -35%) scaleY(.25) scaleX(.7)" },
+          { opacity: 0.95, transform: "translate(-50%, -70%) scaleY(1.1) scaleX(1.05)", offset: 0.38 },
+          { opacity: 0, transform: "translate(-50%, -125%) scaleY(1.3) scaleX(.5)" }
+        ], { duration: 480, delay: delayMs, easing: "cubic-bezier(.2, .85, .35, 1)" }, animations);
+
+        [0, 85].forEach((ringOffset, idx) => {
+          const ring = document.createElement("span");
+          ring.className = "fx-el fx-boost-ring";
+          ring.style.width = `${cellSize * 1.1}px`;
+          ring.style.height = `${cellSize * 1.1}px`;
+          ring.style.left = `${x}px`;
+          ring.style.top = `${y}px`;
+          spawnTrackedEffect(ring, [
+            { opacity: 0, transform: "translate(-50%, -50%) scale(.35)" },
+            { opacity: 0.95, transform: `translate(-50%, ${-50 - idx * 14}%) scale(1.3)`, offset: 0.32 },
+            { opacity: 0, transform: `translate(-50%, ${-90 - idx * 24}%) scale(2.15)` }
+          ], { duration: 430, delay: delayMs + ringOffset, easing: "ease-out" }, animations);
+        });
+
+        for (let idx = 0; idx < 5; idx += 1) {
+          const offsetX = (idx - 2) * cellSize * 0.34;
+          const chevron = document.createElement("span");
+          chevron.className = "fx-el fx-boost-chevron";
+          chevron.textContent = "▲";
+          chevron.style.fontSize = `${Math.max(10, cellSize * (idx === 2 ? 0.42 : 0.28))}px`;
+          chevron.style.left = `${x + offsetX}px`;
+          chevron.style.top = `${y}px`;
+          spawnTrackedEffect(chevron, [
+            { opacity: 0, transform: "translate(-50%, -20%) scale(.5)" },
+            { opacity: 1, transform: `translate(-50%, ${-cellSize * 0.85}px) scale(1.1)`, offset: 0.35 },
+            { opacity: 0, transform: `translate(-50%, ${-cellSize * (2.0 + (idx % 2) * 0.45)}px) scale(.65)` }
+          ], { duration: 480, delay: delayMs + Math.abs(idx - 2) * 35, easing: "cubic-bezier(.16, .84, .34, 1)" }, animations);
+        }
+
+        // Highlight the level progress bar with a golden surge pulse
+        if (meterElement) {
+          meterElement.animate([
+            { boxShadow: "inset 0 1px 3px #000a, 0 0 0 #ffd16600", borderColor: "#243954" },
+            { boxShadow: "inset 0 0 10px #ffe68088, 0 0 22px #ffc83d", borderColor: "#ffe478", offset: 0.35 },
+            { boxShadow: "inset 0 1px 3px #000a, 0 0 0 #ffd16600", borderColor: "#243954" }
+          ], { duration: 640, delay: delayMs, easing: "ease-out" });
+        }
+      }
+
+      function buildJaggedPoints(length, segments, amplitude, vertical = false) {
+        const points = [];
+        for (let idx = 0; idx <= segments; idx += 1) {
+          const along = (length * idx) / segments;
+          const jitterOffset = idx === 0 || idx === segments
+            ? 0
+            : (Math.random() * 2 - 1) * amplitude;
+          points.push(vertical
+            ? `${(amplitude + jitterOffset).toFixed(1)},${along.toFixed(1)}`
+            : `${along.toFixed(1)},${(amplitude + jitterOffset).toFixed(1)}`);
+        }
+        return points.join(" ");
+      }
+
+      function spawnLightningEffect(x, y, cellSize, boardWidth, boardHeight, delayMs, animations) {
+        const beamThickness = Math.max(10, cellSize * 0.34);
+
+        const hBeam = document.createElement("span");
+        hBeam.className = "fx-el fx-lightning-beam-h";
+        hBeam.style.left = "0px";
+        hBeam.style.top = `${y - beamThickness / 2}px`;
+        hBeam.style.width = `${boardWidth}px`;
+        hBeam.style.height = `${beamThickness}px`;
+        hBeam.style.transformOrigin = `${x}px 50%`;
+        spawnTrackedEffect(hBeam, [
+          { opacity: 0, transform: "scaleX(.06) scaleY(.4)" },
+          { opacity: 1, transform: "scaleX(1.02) scaleY(1.25)", offset: 0.16 },
+          { opacity: 0.55, transform: "scaleX(1) scaleY(.75)", offset: 0.36 },
+          { opacity: 0.95, transform: "scaleX(1) scaleY(1.1)", offset: 0.54 },
+          { opacity: 0, transform: "scaleX(1) scaleY(.1)" }
+        ], { duration: 430, delay: delayMs, easing: "ease-out" }, animations);
+
+        const vBeam = document.createElement("span");
+        vBeam.className = "fx-el fx-lightning-beam-v";
+        vBeam.style.left = `${x - beamThickness / 2}px`;
+        vBeam.style.top = "0px";
+        vBeam.style.width = `${beamThickness}px`;
+        vBeam.style.height = `${boardHeight}px`;
+        vBeam.style.transformOrigin = `50% ${y}px`;
+        spawnTrackedEffect(vBeam, [
+          { opacity: 0, transform: "scaleY(.06) scaleX(.4)" },
+          { opacity: 1, transform: "scaleY(1.02) scaleX(1.25)", offset: 0.16 },
+          { opacity: 0.55, transform: "scaleY(1) scaleX(.75)", offset: 0.36 },
+          { opacity: 0.95, transform: "scaleY(1) scaleX(1.1)", offset: 0.54 },
+          { opacity: 0, transform: "scaleY(1) scaleX(.1)" }
+        ], { duration: 430, delay: delayMs, easing: "ease-out" }, animations);
+
+        // Jagged electric arcs along the full row and full column
+        const svgNs = "http://www.w3.org/2000/svg";
+        const arcAmp = Math.max(7, cellSize * 0.24);
+        const makeBoltSvg = (vertical) => {
+          const svg = document.createElementNS(svgNs, "svg");
+          svg.setAttribute("class", "fx-el fx-lightning-svg");
+          const w = vertical ? arcAmp * 2 : boardWidth;
+          const h = vertical ? boardHeight : arcAmp * 2;
+          svg.setAttribute("width", String(w));
+          svg.setAttribute("height", String(h));
+          svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+          svg.style.left = vertical ? `${x - arcAmp}px` : "0px";
+          svg.style.top = vertical ? "0px" : `${y - arcAmp}px`;
+
+          const bolt = document.createElementNS(svgNs, "polyline");
+          bolt.setAttribute("fill", "none");
+          bolt.setAttribute("stroke", "#ffffff");
+          bolt.setAttribute("stroke-width", "2.4");
+          bolt.setAttribute("stroke-linecap", "round");
+          bolt.setAttribute("stroke-linejoin", "round");
+          bolt.setAttribute("points", buildJaggedPoints(vertical ? boardHeight : boardWidth, 14, arcAmp, vertical));
+          svg.append(bolt);
+          return svg;
+        };
+
+        [false, true].forEach((vertical) => {
+          spawnTrackedEffect(makeBoltSvg(vertical), [
+            { opacity: 0 },
+            { opacity: 1, offset: 0.14 },
+            { opacity: 0.35, offset: 0.35 },
+            { opacity: 0.95, offset: 0.55 },
+            { opacity: 0 }
+          ], { duration: 380, delay: delayMs + 15, easing: "linear" }, animations);
+        });
+
+        const core = document.createElement("span");
+        core.className = "fx-el fx-lightning-core";
+        core.style.width = `${cellSize * 1.55}px`;
+        core.style.height = `${cellSize * 1.55}px`;
+        core.style.left = `${x}px`;
+        core.style.top = `${y}px`;
+        spawnTrackedEffect(core, [
+          { opacity: 0, transform: "translate(-50%, -50%) scale(.2)" },
+          { opacity: 1, transform: "translate(-50%, -50%) scale(1.25)", offset: 0.22 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(1.75)" }
+        ], { duration: 360, delay: delayMs, easing: "ease-out" }, animations);
+      }
+
+      function spawnChainAccent(x, y, cellSize, delayMs, animations) {
+        const ring = document.createElement("span");
+        ring.className = "fx-el fx-chain-ring";
+        ring.style.width = `${cellSize * 1.25}px`;
+        ring.style.height = `${cellSize * 1.25}px`;
+        ring.style.left = `${x}px`;
+        ring.style.top = `${y}px`;
+        spawnTrackedEffect(ring, [
+          { opacity: 0, transform: "translate(-50%, -50%) scale(.3)" },
+          { opacity: 1, transform: "translate(-50%, -50%) scale(1.35)", offset: 0.35 },
+          { opacity: 0, transform: "translate(-50%, -50%) scale(2.4)" }
+        ], { duration: 420, delay: delayMs, easing: "ease-out" }, animations);
+      }
+
+      async function animateExplosion(indices, {
+        victory = false,
+        soundMeta = null,
+        specialEvents = [],
+        cellDelays = null
+      } = {}) {
         if (victory) {
           audioEngine.playVictoryExplosion(indices);
         } else if (indices.length > 0) {
@@ -3584,17 +3949,44 @@
         const burstDuration = victory ? 1100 : 420;
         const sparkDuration = victory ? 900 : 380;
         const animations = [];
+        const boardRect = boardElement.getBoundingClientRect();
         const previewByCell = new Map(preview.map((ball) => [ball.index, ball.piece]));
+
+        // Launch bespoke visual effects for each special ball, synced with audio timing
+        if (!victory && specialEvents.length > 0) {
+          specialEvents.forEach(({ index, special, delayMs = 0, isChainLink = false }) => {
+            const cell = cells[index];
+            if (!cell) return;
+            const rect = cell.getBoundingClientRect();
+            const x = rect.left - boardRect.left + rect.width / 2;
+            const y = rect.top - boardRect.top + rect.height / 2;
+            const cellSize = Math.min(rect.width, rect.height);
+
+            if (special === "prism") {
+              spawnPrismEffect(x, y, cellSize, delayMs, animations);
+            } else if (special === "bomb") {
+              spawnBombEffect(x, y, cellSize, delayMs, animations);
+            } else if (special === "boost") {
+              spawnBoostEffect(x, y, cellSize, delayMs, animations);
+            } else if (special === "lightning") {
+              spawnLightningEffect(x, y, cellSize, boardRect.width, boardRect.height, delayMs, animations);
+            }
+
+            if (isChainLink) {
+              spawnChainAccent(x, y, cellSize, delayMs, animations);
+            }
+          });
+        }
+
         indices.forEach((index) => {
           const cell = cells[index];
           const rect = cell.getBoundingClientRect();
-          const boardRect = boardElement.getBoundingClientRect();
           const x = rect.left - boardRect.left + rect.width / 2;
           const y = rect.top - boardRect.top + rect.height / 2;
           const piece = board[index] === null ? previewByCell.get(index) : board[index];
           const explosionDelay = victory
             ? Math.floor(index / SIZE) * 55 + (index % SIZE) * 7
-            : 0;
+            : (cellDelays?.get(index) ?? 0);
           const ball = cell.querySelector(".ball");
           if (ball) {
             ball.style.animationDelay = `${explosionDelay}ms`;
@@ -3922,7 +4314,7 @@
             hitCells.push(row * SIZE + offset);
             if (offset !== row) hitCells.push(offset * SIZE + column);
           }
-          return { hitCells, meterBonus: 0, scoreBonus: 50 * level };
+          return { hitCells, meterBonus: 0, scoreBonus: 100 * level };
         }
 
         if (special === "bomb") {
@@ -4004,15 +4396,11 @@
       }
 
       function clearMatches(matched, meterBonus, scoreBonus) {
-        if (matched.size === 0) return { removed: 0, meterSegments: 0, leveledUp: false };
+        if (matched.size === 0) return { removed: 0, leveledUp: false };
 
         matched.forEach((index) => { board[index] = null; });
         const target = level * 30;
-        const previousProgress = clearedThisLevel;
         const nextProgress = clearedThisLevel + matched.size + meterBonus;
-        const meterSegments = previousProgress < Math.ceil(target / 2) && nextProgress >= Math.ceil(target / 2)
-          ? 1
-          : 0;
         score += matched.size * 10 * level + scoreBonus;
         clearedThisLevel = nextProgress;
         let leveledUp = false;
@@ -4031,7 +4419,7 @@
           messageElement.textContent = `${matched.size} esferas removidas!`;
         }
 
-        return { removed: matched.size, meterSegments, leveledUp, levelClearCells };
+        return { removed: matched.size, leveledUp, levelClearCells };
       }
 
       function selectRewardCells(effectsCells, matchedCells, preferredSpecialIndex, previewCells) {
@@ -4066,7 +4454,32 @@
           index,
           board[index] === null ? null : { ...board[index] }
         ]));
-        const hasPrism = [...effects.cells].some((index) => sourcePieces.get(index)?.special === "prism");
+        const prismIndices = [...effects.cells].filter((index) => sourcePieces.get(index)?.special === "prism");
+        const hasPrism = prismIndices.length > 0;
+        const specialEvents = [
+          ...prismIndices.map((index) => ({
+            index,
+            special: "prism",
+            delayMs: 25,
+            isChainLink: chainDepth > 0
+          })),
+          ...effects.triggered.map((entry, idx) => ({
+            index: entry.index,
+            special: entry.special,
+            delayMs: 40 + idx * 135,
+            isChainLink: idx > 0 || chainDepth > 0
+          }))
+        ];
+        const cellDelays = new Map();
+        matches.cells.forEach((index) => cellDelays.set(index, 0));
+        effects.triggered.forEach((entry, idx) => {
+          const hitDelay = 40 + idx * 135;
+          const effect = getSpecialEffect(entry.index, entry.special);
+          effect.hitCells.forEach((hitIndex) => {
+            if (!cellDelays.has(hitIndex)) cellDelays.set(hitIndex, hitDelay);
+          });
+        });
+
         await animateExplosion([...effects.cells], {
           soundMeta: {
             count: effects.cells.size,
@@ -4076,7 +4489,9 @@
             hasPrism,
             streak,
             chainDepth
-          }
+          },
+          specialEvents,
+          cellDelays
         });
         const result = clearMatches(effects.cells, effects.meterBonus, effects.scoreBonus);
         if (result.leveledUp) {
@@ -4099,11 +4514,8 @@
         const rewards = [];
 
         if (!result.leveledUp && training === null) {
-          if (matches.maxLineLength >= 7) rewards.push("prism");
-          else if (matches.maxLineLength >= 6) rewards.push("lightning");
-          if (matches.lines.length >= 2) rewards.push("bomb");
-          if (playerMove && streak === 2) rewards.push("boost");
-          for (let index = 0; index < result.meterSegments; index += 1) rewards.push("prism");
+          const earnedSpecial = getSpecialRewardForMatch(matches.cells.size);
+          if (earnedSpecial !== null) rewards.push(earnedSpecial);
         }
 
         const previewCells = new Set(preview.map((ball) => ball.index));
