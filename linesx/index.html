@@ -518,41 +518,38 @@
       height: 100%;
     }
 
-    /* Holographic Seed preview — GPU-composited (transform/opacity only), clearly open tile */
+    /* Minimalist Mini Ball + rotating dashed orbit ring — vivid at low brightness & GPU-light */
     .preview-ball {
-      width: 40%;
+      width: 34%;
       overflow: visible;
-      border: 0;
+      border: 1.5px solid color-mix(in srgb, var(--ball-light, #fff), white 38%);
       background:
-        radial-gradient(circle, color-mix(in srgb, var(--ball-color), white 20%) 0%, color-mix(in srgb, var(--ball-color), transparent 72%) 68%, transparent 100%);
-      box-shadow: 0 0 10px color-mix(in srgb, var(--ball-color), transparent 62%);
+        radial-gradient(circle at 32% 28%, #ffffffeb 0 14%, var(--ball-light, #fff) 28%, var(--ball-color) 68%, var(--ball-dark, #130b24) 100%);
+      box-shadow:
+        0 0 0 1px #060d2488,
+        0 0 10px color-mix(in srgb, var(--ball-color), white 12%);
       will-change: transform, opacity;
-      animation: preview-pulse 1.5s ease-in-out infinite alternate;
+      animation: preview-pulse 1.4s ease-in-out infinite alternate;
     }
 
     .preview-ball::before {
-      top: -4px;
-      right: -4px;
-      bottom: -4px;
-      left: -4px;
+      top: -5px;
+      right: -5px;
+      bottom: -5px;
+      left: -5px;
       width: auto;
-      border: 1.5px dashed color-mix(in srgb, var(--ball-color), white 32%);
+      border: 1.5px dashed color-mix(in srgb, var(--ball-light, #fff), var(--ball-color) 42%);
       border-radius: 50%;
       background: none;
       filter: none;
-      opacity: .92;
+      opacity: .9;
       will-change: transform;
       animation: preview-orbit 8.5s linear infinite;
     }
 
-    .preview-ball::after { display: none; }
-
+    .preview-ball::after,
     .preview-ball .ball-mark {
-      width: 68%;
-      height: 68%;
-      color: color-mix(in srgb, var(--ball-light, #fff), white 30%);
-      filter: none;
-      opacity: .92;
+      display: none;
     }
 
     .effects-layer {
@@ -615,8 +612,8 @@
     }
 
     @keyframes preview-pulse {
-      from { opacity: .68; transform: scale(.9); }
-      to { opacity: .96; transform: scale(1.04); }
+      from { opacity: .88; transform: scale(.92); }
+      to { opacity: 1; transform: scale(1.06); }
     }
 
     @keyframes preview-orbit {
@@ -3495,6 +3492,8 @@
         phaseCompleteElement.hidden = true;
         level += 1;
         clearedThisLevel = 0;
+        undoStack = [];
+        redoStack = [];
         gameOver = false;
         gameOverElement.hidden = true;
         board.forEach((piece) => {
